@@ -1,3 +1,7 @@
+# Puskas event documentation web application
+
+A web application to document handed out event passes, catering tickets, parking passes with pdf generation for service car passes. React based front-end and firebase realtime database and authentication for back end handling.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
