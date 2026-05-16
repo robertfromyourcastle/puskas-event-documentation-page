@@ -1,0 +1,74 @@
+{
+    "events": {
+        "$pushKey": {
+            "name": "Event Name",
+            "calendar": {
+                "$pushKey": {
+                    "date": "YYYY. MM. DD.",
+                    "typeOfDay": "STEEL 3",
+                    "schedule": {
+                        "$pushKey": {
+                            "time": "HH:MM",
+                            "happening": "Sound check"
+                        }
+                    }
+                }
+            },
+            "wristbands": {
+                "$pushKey": {
+                    "company": "VALTON",
+                    "amount": 20,
+                    "type": "BUILDING",
+                    "date": "YYYY. MM. DD.",
+                    "additionalInfo": "text"
+                },
+                "$pushKey2": {
+                    "company": "Lighting",
+                    "amount": 10,
+                    "type": "SHOW-DAY",
+                    "date": "YYYY. MM. DD.",
+                    "additionalInfo": "text"
+                }
+            },
+            "catering": {
+                "$pushKey": {
+                    "company": "VALTON",
+                    "amount": 20,
+                    "type": "LUNCH",
+                    "date": "YYYY. MM. DD.",
+                    "additionalInfo": "text"
+                },
+                "$pushKey2": {
+                    "company": "VALTON",
+                    "amount": 20,
+                    "type": "DINNER",
+                    "date": "YYYY. MM. DD.",
+                    "additionalInfo": "text"
+                }
+            },
+            "parking": {
+                "$pushKey": {
+                    "company": "VALTON",
+                    "amount": 20,
+                    "type": "YELLOW",
+                    "date": "YYYY. MM. DD.",
+                    "additionalInfo": "text"
+                },
+                "$pushKey2": {
+                    "company": "VALTON",
+                    "amount": 20,
+                    "type": "PINK",
+                    "date": "YYYY. MM. DD.",
+                    "additionalInfo": "text"
+                }
+            }
+        }
+    },
+    "users": {
+        "$uid": {
+            "additionalProfileData": {
+                "key": "value"
+            }
+        }
+    }
+}

@@ -1,8 +1,5 @@
 import React from 'react'
 import { useState } from 'react'
-import emailIcon from '../assets/email.svg'
-import passwordIcon from '../assets/password.svg'
-import userIcon from '../assets/user.svg'
 
 
 function RegForm({ onSubmit, onGoogleAuth }) {
@@ -32,7 +29,7 @@ function RegForm({ onSubmit, onGoogleAuth }) {
                 <label className="register-field" htmlFor="register-name">
                     <span>Display Name</span>
                     <div className="register-input-line">
-                        <img className="field-icon" src={userIcon} alt="" aria-hidden="true" />
+                        {/* <img className="field-icon" src={userIcon} alt="" aria-hidden="true" /> */}
                         <input
                             onChange={(e) => setDisplayName(e.target.value)}
                             id="register-name"
@@ -47,7 +44,7 @@ function RegForm({ onSubmit, onGoogleAuth }) {
                 <label className="register-field" htmlFor="register-email">
                     <span>Email Address</span>
                     <div className="register-input-line">
-                        <img className="field-icon" src={emailIcon} alt="" aria-hidden="true" />
+                        {/* <img className="field-icon" src={emailIcon} alt="" aria-hidden="true" /> */}
                         <input
                             onChange={(e) => setEmail(e.target.value)}
                             id="register-email"
@@ -62,7 +59,7 @@ function RegForm({ onSubmit, onGoogleAuth }) {
                 <label className="register-field" htmlFor="register-password">
                     <span>Password</span>
                     <div className="register-input-line">
-                        <img className="field-icon" src={passwordIcon} alt="" aria-hidden="true" />
+                        {/* <img className="field-icon" src={passwordIcon} alt="" aria-hidden="true" /> */}
                         <input
                             onChange={(e) => setPassword(e.target.value)}
                             id="register-password"
@@ -77,7 +74,7 @@ function RegForm({ onSubmit, onGoogleAuth }) {
                 <label className="register-field" htmlFor="register-confirm-password">
                     <span>Confirm Password</span>
                     <div className="register-input-line">
-                        <img className="field-icon" src={passwordIcon} alt="" aria-hidden="true" />
+                        {/* <img className="field-icon" src={passwordIcon} alt="" aria-hidden="true" /> */}
                         <input
                             onChange={(e) => setConfirmPassword(e.target.value)}
                             id="register-confirm-password"

@@ -8,8 +8,8 @@ export default function useGetData(endpoint, filter) {
     useEffect(() => {
         const fetchAll = async () => {
             try {
-                const url = filter ? `${import.meta.env.VITE_DATABASE_URL}${endpoint}.json?${filter}` :
-                    `${import.meta.env.VITE_DATABASE_URL}${endpoint}.json`
+                const url = filter ? `${import.meta.env.VITE_FB_DB_URL}${endpoint}.json?${filter}` :
+                    `${import.meta.env.VITE_FB_DB_URL}${endpoint}.json`
                 const response = await fetch(url)
                 if (!response.ok) {
                     throw new Error('Network response was not ok')
