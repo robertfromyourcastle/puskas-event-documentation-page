@@ -14,6 +14,9 @@ import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import CalendarPage from './pages/CalendarPage'
+import CateringPage from './pages/CateringPage'
+import ParkingPage from './pages/ParkingPage'
+import WristBandsPage from './pages/WristBandsPage'
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -32,6 +35,21 @@ const router = createBrowserRouter(
       <Route path="calendar" element={
         <Protected>
           <CalendarPage />
+        </Protected>
+      } />
+      <Route path="wristbands" element={
+        <Protected>
+          <WristBandsPage />
+        </Protected>
+      } />
+      <Route path="parking" element={
+        <Protected>
+          <ParkingPage />
+        </Protected>
+      } />
+      <Route path="catering" element={
+        <Protected>
+          <CateringPage />
         </Protected>
       } />
     </Route>

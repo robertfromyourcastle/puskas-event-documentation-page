@@ -2,9 +2,10 @@
     "events": {
         "$pushKey": {
             "name": "Event Name",
+            "startDate": "YYYY-MM-DD",
+            "endDate": "YYYY-MM-DD",
             "calendar": {
-                "$pushKey": {
-                    "date": "YYYY. MM. DD.",
+                "YYYY-MM-DD": {
                     "typeOfDay": "STEEL 3",
                     "schedule": {
                         "$pushKey": {
@@ -19,14 +20,14 @@
                     "company": "VALTON",
                     "amount": 20,
                     "type": "BUILDING",
-                    "date": "YYYY. MM. DD.",
+                    "createdAt": "YYYY-MM-DD",
                     "additionalInfo": "text"
                 },
                 "$pushKey2": {
                     "company": "Lighting",
                     "amount": 10,
                     "type": "SHOW-DAY",
-                    "date": "YYYY. MM. DD.",
+                    "createdAt": "YYYY-MM-DD",
                     "additionalInfo": "text"
                 }
             },
@@ -35,14 +36,14 @@
                     "company": "VALTON",
                     "amount": 20,
                     "type": "LUNCH",
-                    "date": "YYYY. MM. DD.",
+                    "createdAt": "YYYY-MM-DD",
                     "additionalInfo": "text"
                 },
                 "$pushKey2": {
                     "company": "VALTON",
                     "amount": 20,
                     "type": "DINNER",
-                    "date": "YYYY. MM. DD.",
+                    "createdAt": "YYYY-MM-DD",
                     "additionalInfo": "text"
                 }
             },
@@ -51,14 +52,14 @@
                     "company": "VALTON",
                     "amount": 20,
                     "type": "YELLOW",
-                    "date": "YYYY. MM. DD.",
+                    "createdAt": "YYYY-MM-DD",
                     "additionalInfo": "text"
                 },
                 "$pushKey2": {
                     "company": "VALTON",
                     "amount": 20,
                     "type": "PINK",
-                    "date": "YYYY. MM. DD.",
+                    "createdAt": "YYYY-MM-DD",
                     "additionalInfo": "text"
                 }
             }

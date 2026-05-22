@@ -1,5 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 
 function LoginForm({ onSubmit, onGoogleAuth }) {
@@ -14,30 +15,34 @@ function LoginForm({ onSubmit, onGoogleAuth }) {
         <section className="login-card">
             <div className="login-intro">
                 <h1>Welcome back</h1>
-                <p>Login to manage your shopping lists</p>
+                <p>Login to manage our records</p>
             </div>
 
             <form className="login-form" onSubmit={handleSubmit}>
                 <label className="field-line" htmlFor="login-email">
                     <span>Email Address</span>
-                    <input
-                        onChange={(e) => setEmail(e.target.value)}
-                        id="login-email"
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                    />
+                    <div className='login-input-line'>
+                        <input
+                            onChange={(e) => setEmail(e.target.value)}
+                            id="login-email"
+                            name="email"
+                            type="email"
+                            autoComplete="email"
+                        />
+                    </div>
                 </label>
 
                 <label className="field-line field-with-icon" htmlFor="login-password">
                     <span>Password</span>
-                    <input
-                        onChange={(e) => setPassword(e.target.value)}
-                        id="login-password"
-                        name="password"
-                        type="password"
-                        autoComplete="current-password"
-                    />
+                    <div className='login-input-line'>
+                        <input
+                            onChange={(e) => setPassword(e.target.value)}
+                            id="login-password"
+                            name="password"
+                            type="password"
+                            autoComplete="current-password"
+                        />
+                    </div>
                 </label>
 
                 <button className="login-submit" type="submit">
@@ -56,9 +61,9 @@ function LoginForm({ onSubmit, onGoogleAuth }) {
                 </button>
             </div>
 
-            <p className="signup-note">
-                Don't have an account? <a href="/register">Sign up for free</a>
-            </p>
+            {/* <p className="signup-note">
+                Don't have an account? <Link to="/register">Sign up for free</Link>
+            </p> */}
         </section>
     )
 }

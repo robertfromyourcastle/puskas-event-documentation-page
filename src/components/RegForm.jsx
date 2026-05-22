@@ -1,5 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom';
 
 
 function RegForm({ onSubmit, onGoogleAuth }) {
@@ -104,7 +105,7 @@ function RegForm({ onSubmit, onGoogleAuth }) {
             </div>
 
             <p className="register-login-note">
-                Already have an account? <a href="/login">Login</a>
+                Already have an account? <Link to="/login">Login</Link>
             </p>
         </section>
     )

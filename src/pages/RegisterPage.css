@@ -1,0 +1,216 @@
+.register-card {
+    position: relative;
+    width: min(100% - 32px, 520px);
+    margin: clamp(24px, 5vh, 56px) auto;
+    padding: 32px;
+    overflow: hidden;
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-left: 4px solid #e21836;
+    border-radius: 8px;
+}
+
+.register-intro {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+.register-intro h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(32px, 7vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0;
+}
+
+.register-intro p {
+    max-width: 34ch;
+    margin: 0;
+    color: #a1a1a1;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.register-form {
+    display: grid;
+    gap: 18px;
+}
+
+.register-field {
+    display: grid;
+    gap: 8px;
+}
+
+.register-field>span {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 14px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.register-input-line {
+    min-height: 48px;
+    background: #131313;
+    border: 1px solid #353535;
+    border-bottom-color: #ffffff;
+    border-radius: 4px;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.register-input-line:focus-within {
+    background: #1f1f1f;
+    border-color: #e21836;
+    box-shadow: inset 0 0 0 1px #e21836;
+}
+
+.register-input-line input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    color: #ffffff;
+    font: inherit;
+    font-style: normal;
+    background: transparent;
+    border: 0;
+    outline: 0;
+}
+
+.register-input-line input::placeholder {
+    color: #727373;
+}
+
+.register-error {
+    margin: 0;
+    padding: 8px 10px;
+    color: #ffdad6;
+    font-size: 14px;
+    line-height: 20px;
+    background: #93000a;
+    border-left: 3px solid #ffb4ab;
+    border-radius: 4px;
+}
+
+.register-submit,
+.register-social-actions button {
+    min-height: 44px;
+    border-radius: 4px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    font-style: normal;
+    line-height: 16px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.register-submit {
+    width: 100%;
+    margin-top: 4px;
+    color: #ffffff;
+    background: #e21836;
+    border: 1px solid #e21836;
+}
+
+.register-submit:hover,
+.register-submit:focus-visible {
+    background: #bf0028;
+    border-color: #ffb3b1;
+    box-shadow: inset 0 0 0 1px #ffb3b1;
+}
+
+.register-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 20px;
+    color: #a1a1a1;
+}
+
+.register-divider::before,
+.register-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #353535;
+}
+
+.register-divider span {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 14px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.register-social-actions {
+    display: grid;
+}
+
+.register-social-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    color: #ffffff;
+    background: transparent;
+    border: 2px solid #ffffff;
+}
+
+.register-social-actions button:hover,
+.register-social-actions button:focus-visible {
+    color: #000000;
+    background: #ffffff;
+}
+
+.google-square {
+    width: 16px;
+    height: 16px;
+    background:
+        linear-gradient(#4285f4, #4285f4) 50% 50% / 50% 24% no-repeat,
+        conic-gradient(from -40deg, #4285f4 0 25%, #34a853 0 50%, #fbbc05 0 75%, #ea4335 0);
+    border-radius: 50%;
+}
+
+.register-login-note {
+    margin: 22px 0 0;
+    color: #a1a1a1;
+    font-size: 14px;
+    line-height: 20px;
+    text-align: center;
+}
+
+.register-login-note a {
+    color: #ffb3b1;
+    font-weight: 700;
+}
+
+.register-login-note a:hover,
+.register-login-note a:focus-visible {
+    color: #ffffff;
+    text-decoration: underline !important;
+    text-decoration-color: #e21836 !important;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 520px) {
+    .register-card {
+        width: calc(100% - 32px);
+        margin-block: 24px;
+        padding: 24px 20px;
+    }
+
+    .register-card::before {
+        top: 16px;
+        right: 16px;
+        font-size: 44px;
+    }
+}

@@ -6,7 +6,7 @@ function NavBar() {
 
     return (
         <nav>
-            <Link to="/">{/* <img src="assets\LN_Logo_Primary_Black.png" alt="" /> */}LIVE NATION LOGO</Link>
+            <Link to="/"><img src="assets\LN_Logo_Primary_Red.png" alt="" /></Link>
             {user ? (
                 <>
                     <Link to="/catering">Catering</Link>
@@ -18,8 +18,8 @@ function NavBar() {
                 </>
             ) : (
                 <>
-                    <Link to="/log-in">Log In</Link>
-                    <Link to="/register">Register</Link>
+                    <Link to="/log-in" className="login-button">Log In</Link>
+                    <Link to="/register" className="register-button">Register</Link>
                 </>
             )}
         </nav>

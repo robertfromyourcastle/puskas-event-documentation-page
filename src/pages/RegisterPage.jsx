@@ -19,9 +19,7 @@ function RegisterPage() {
 
 
     return (
-        <div>
-            <RegForm onSubmit={handleSubmit} onGoogleSignIn={signInWithGoogle} />
-        </div>
+        <RegForm onSubmit={handleSubmit} onGoogleAuth={signInWithGoogle} />
     )
 }
 
