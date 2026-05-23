@@ -1,20 +1,47 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BASE_URL } from '../utils/globalVariables'
+import { useAuth } from '../context/AuthProvider'
+import useGetData from '../utils/useGetData'
+
 import Calendar from '../components/Calendar'
 import NewEventForm from '../components/NewEventForm'
-import useGetData from '../utils/useGetData'
-import { useAuth } from '../context/AuthProvider'
+import Loading from '../components/Loading'
+import Drawer from '../components/Drawer'
 
 function CalendarPage() {
     const { user } = useAuth();
-    const [events, setEvents, loading] = useGetData("events", null)
+    const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+    const [clickedEvent, setClickedEvent] = useState(null) //this default will come from the event selector
 
-    function createEventCalendarStructure(startDate, endDate) {
+    const [refreshKey, setRefreshKey] = useState(0)
+    const [events, setEvents, loading] = useGetData("events", null, refreshKey)
+
+    const drawerRef = useRef(null)
+
+    useEffect(() => {
+
+        const handleClickOutside = (e) => {
+            if (drawerRef.current && !drawerRef.current.contains(e.target)) {
+                handleDrawerClose();
+            }
+        }
+
+        if (isDrawerOpen) {
+            document.addEventListener("click", handleClickOutside)
+        }
+
+        return () => {
+            document.removeEventListener("click", handleClickOutside)
+        }
+    }, [isDrawerOpen])
+
+    function createEventCalendarStructure(startDate, endDate, eventName) {
         const eventDuration = Temporal.PlainDate.from(endDate).since(Temporal.PlainDate.from(startDate), { smallestUnit: "days" }).days + 1
         const eventDays = {}
         for (let daysToAdd = 0; daysToAdd < eventDuration; daysToAdd++) {
             eventDays[Temporal.PlainDate.from(startDate).add({ days: daysToAdd }).toString()] = {
-                typeOfDay: "",
+                typeOfDay: "Type of day",
+                eventName,
                 schedule: {}
             }
         }
@@ -26,7 +53,7 @@ function CalendarPage() {
 
         const userToken = await user.getIdToken();
 
-        const calendarObj = createEventCalendarStructure(startDate, endDate)
+        const calendarObj = createEventCalendarStructure(startDate, endDate, eventName)
 
         const newEvent = {
             eventName,
@@ -55,13 +82,32 @@ function CalendarPage() {
         }
     }
 
+    function handleDrawerOpen(date, eventDay) {
+        if (isDrawerOpen) {
+            setIsDrawerOpen(false);
+            setClickedEvent(null)
+        }
+
+        setIsDrawerOpen(true);
+        setClickedEvent({ date, ...eventDay });
+    }
+
+    function handleDrawerClose() {
+        setIsDrawerOpen(false);
+    }
+
+    function handleDataChanged() {
+        setRefreshKey(key => key + 1)
+    }
+
     return (
         <>
-            <Calendar />
-            <button command="show-modal" commandfor="add-new-event">Add New Event</button>
+            {loading ? (<Loading />) : (<Calendar events={events} onEventClicked={handleDrawerOpen} />)}
+            <button command="show-modal" commandfor="add-new-event"><span className='plus-sign'>+</span> Add New Event</button>
             <dialog id='add-new-event'>
                 <NewEventForm onSave={createNewEventPost} />
             </dialog>
+            {isDrawerOpen && <Drawer eventDay={clickedEvent} handleClose={handleDrawerClose} onTypeChange={handleDataChanged} onAddSchedule={handleDataChanged} ref={drawerRef} />}
         </>
     )
 }

@@ -1,4 +1,4 @@
-export function monthNumToText(num) {
+export function monthNumToWholeName(num) {
     const months = {
         1: "January",
         2: "February",
@@ -16,6 +16,24 @@ export function monthNumToText(num) {
     return months[num];
 }
 
+export function monthNumToAbbrName(num) {
+    const months = {
+        1: "Jan",
+        2: "Feb",
+        3: "Mar",
+        4: "Apr",
+        5: "May",
+        6: "June",
+        7: "July",
+        8: "Aug",
+        9: "Sept",
+        10: "Oct",
+        11: "Nov",
+        12: "Dec"
+    }
+    return months[num];
+}
+
 export function dayOfWeekNumToText(num) {
     const days = {
         1: "Monday",
@@ -29,6 +47,8 @@ export function dayOfWeekNumToText(num) {
     return days[num];
 }
 
+export const daysHeader = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
 export const BASE_URL = import.meta.env.VITE_FB_DB_URL
 
 export function convertData(data) {
@@ -40,4 +60,12 @@ export function convertData(data) {
         id: key,
         ...data[key]
     }))
+}
+
+export function dateToRenderWithAbbr(date) {
+    const temporalObj = Temporal.PlainDate.from(date)
+    const dayOfWeek = daysHeader[temporalObj.dayOfWeek]
+    const month = monthNumToAbbrName(temporalObj.month)
+    const dateToRender = `${dayOfWeek}, ${month} ${temporalObj.day}`
+    return dateToRender
 }

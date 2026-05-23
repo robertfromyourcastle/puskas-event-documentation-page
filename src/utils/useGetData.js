@@ -2,7 +2,7 @@ import { useState, useEffect } from "react"
 import { convertData } from "./globalVariables";
 import { useAuth } from "../context/AuthProvider";
 
-export default function useGetData(endpoint, filter) {
+export default function useGetData(endpoint, filter, refreshKey) {
     const [data, setData] = useState([]);
     const [loading, setLoading] = useState(true);
     const {user} = useAuth();
@@ -29,7 +29,7 @@ export default function useGetData(endpoint, filter) {
         }
 
         fetchAll()
-    }, [endpoint, filter])
+    }, [endpoint, filter, refreshKey, user])
 
     return [data, setData, loading];
 

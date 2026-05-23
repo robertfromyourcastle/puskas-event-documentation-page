@@ -1,13 +1,63 @@
 import { useState, useEffect } from "react"
-import { monthNumToText } from "../utils/globalVariables"
+import { monthNumToWholeName } from "../utils/globalVariables"
+import { daysHeader } from "../utils/globalVariables"
 
 
-function Calendar({ events }) {
+function Calendar({ events, onEventClicked }) {
     const currentYearAndMonth = Temporal.Now.plainDateISO("Europe/Budapest").toPlainYearMonth()
+    const [fetchedEvents, setFetchedEvents] = useState(events)
     const [selectedYearAndMonth, setSelectedYearAndMonth] = useState(currentYearAndMonth)
     const [renderedYear, setRenderedYear] = useState(currentYearAndMonth.year)
-    const [renderedMonth, setRenderedMonth] = useState(monthNumToText(currentYearAndMonth.month))
-    const [daysToRenderGrid, setDaysToRenderGrid] = useState([]);
+    const [renderedMonth, setRenderedMonth] = useState(monthNumToWholeName(currentYearAndMonth.month))
+    const [dayCellsToRender, setDayCellsToRender] = useState([]);
+    const [renderClickedEvent, setRenderClickedEvent] = useState("") //this will have the name of the event selected from the event selector as default
+
+    useEffect(() => {
+        setFetchedEvents(events)
+    }, [events])
+
+    useEffect(() => {
+        const firstDayOfSelectedMonth = Temporal.PlainDate.from(selectedYearAndMonth.toString() + "-01").dayOfWeek
+        const firstMondayOfCurrentDisplay = Temporal.PlainDate.from(selectedYearAndMonth.toString() + "-01").subtract({ days: firstDayOfSelectedMonth - 1 })
+        const today = Temporal.Now.plainDateISO("Europe/Budapest")
+        const dayCells = [];
+        for (let cell = 0; cell < 42; cell++) {
+            const dateOfDay = firstMondayOfCurrentDisplay.add({ days: cell })
+
+            const dayCellContent = {
+                date: dateOfDay.toString(),
+                dayNumber: dateOfDay.day,
+                isCurrentMonth: dateOfDay.month === selectedYearAndMonth.month,
+            }
+
+            if (Temporal.PlainDate.from(dateOfDay).equals(today)) {
+                dayCellContent.isToday = true;
+            }
+
+            const eventsArray = [];
+            for (const event of events) {
+                const eventDay = event.calendar[dateOfDay.toString()]
+
+
+                if (eventDay !== undefined) {
+                    const dayContents = {
+                        id: event.id,
+                        ...eventDay
+                    }
+
+                    eventsArray.push(dayContents)
+                }
+            }
+
+            if (eventsArray.length > 0) {
+                dayCellContent.events = eventsArray
+            }
+
+            dayCells.push(dayCellContent)
+        }
+
+        setDayCellsToRender(dayCells)
+    }, [selectedYearAndMonth])
 
     function handlePrev() {
         if (selectedYearAndMonth.month === 1) {
@@ -15,7 +65,7 @@ function Calendar({ events }) {
         }
 
         setSelectedYearAndMonth(selectedYearAndMonth.subtract({ months: 1 }));
-        setRenderedMonth(monthNumToText(selectedYearAndMonth.subtract({ months: 1 }).month))
+        setRenderedMonth(monthNumToWholeName(selectedYearAndMonth.subtract({ months: 1 }).month))
     }
 
     function handleNext() {
@@ -23,54 +73,26 @@ function Calendar({ events }) {
             setRenderedYear(selectedYearAndMonth.add({ years: 1 }).year)
         }
         setSelectedYearAndMonth(selectedYearAndMonth.add({ months: 1 }));
-        setRenderedMonth(monthNumToText(selectedYearAndMonth.add({ months: 1 }).month))
+        setRenderedMonth(monthNumToWholeName(selectedYearAndMonth.add({ months: 1 }).month))
     }
 
     function handleCurrent() {
         setSelectedYearAndMonth(currentYearAndMonth)
         setRenderedYear(currentYearAndMonth.year)
-        setRenderedMonth(monthNumToText(currentYearAndMonth.month))
+        setRenderedMonth(monthNumToWholeName(currentYearAndMonth.month))
     }
 
-    const daysHeader = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-
-    useEffect(() => {
-        const daysInSelectedMonth = selectedYearAndMonth.daysInMonth
-        const firstDayOfSelectedMonth = Temporal.PlainDate.from(selectedYearAndMonth.toString() + "-01").dayOfWeek
-        const daysGrid = [];
-        let counterForPrevMonth = selectedYearAndMonth.subtract({ months: 1 }).daysInMonth
-        let counterForCurrentMonth = 1;
-        let counterForNexMonth = 1;
-        for (let row = 1; row <= 6; row++) {
-            const rowOfDays = []
-            for (let col = 1; col <= 7; col++) {
-                if (counterForCurrentMonth === 1) {
-                    if (col == firstDayOfSelectedMonth) {
-                        rowOfDays.push({ dayNumber: 1, isCurrentMonth: true })
-                        counterForCurrentMonth++
-                    } else if (col < firstDayOfSelectedMonth) {
-                        rowOfDays.push({ dayNumber: counterForPrevMonth - (firstDayOfSelectedMonth - 2), isCurrentMonth: false })
-                        counterForPrevMonth++
-                    }
-                } else if (counterForCurrentMonth <= daysInSelectedMonth) {
-                    rowOfDays.push({ dayNumber: counterForCurrentMonth, isCurrentMonth: true });
-                    counterForCurrentMonth++
-                } else {
-                    rowOfDays.push({ dayNumber: counterForNexMonth, isCurrentMonth: false })
-                    counterForNexMonth++
-                }
-            }
-            daysGrid.push(rowOfDays)
-        }
-
-        setDaysToRenderGrid(daysGrid)
-    }, [selectedYearAndMonth])
+    function handleEventDayDrawerOpen(e, day, eventObj) {
+        e.stopPropagation()
+        onEventClicked(day, eventObj)
+        setRenderClickedEvent(eventObj.eventName)
+    }
 
     return (
         <section className="calendar-box">
             <div className="calendar-header">
                 <h3 className="headline">{renderedMonth} {renderedYear}</h3>
-                <p>Event name placeholder</p>
+                <p className="clicked-event-name">{renderClickedEvent}</p>
                 <div className="month-selector">
                     <button onClick={handlePrev}>‹</button>
                     <button onClick={handleCurrent}>Current</button>
@@ -79,14 +101,26 @@ function Calendar({ events }) {
             </div>
             <div className="calendar-grid">
                 {daysHeader.map((day, i) => <div key={i} className="day-header">{day}</div>)}
-                {daysToRenderGrid.flat().map((day, idx) => (
-                    <div key={idx} className={`day-cell ${day.isCurrentMonth ? "" : "day-cell--muted"}`}>
+                {dayCellsToRender.map((day, idx) => (
+                    <div key={idx} className={`day-cell ${day.isCurrentMonth ? "" : "day-cell--muted"} ${day.isToday ? "--today" : ""}`}>
                         <div className="day-number">{day.dayNumber}</div>
-                        <div className="type-of-day-and-event-name">{ }</div>
+                        {day.events !== undefined && day.events.map((eventObj) =>
+                            <button
+                                key={eventObj.id}
+                                className="type-of-day"
+                                onClick={(e) => handleEventDayDrawerOpen(e, day.date, eventObj)}>
+                                {eventObj.typeOfDay}
+                                <span
+                                    key={eventObj.eventName}
+                                    className="event-name">
+                                    {eventObj.eventName}
+                                </span>
+                            </button>
+                        )}
                     </div>
                 ))}
             </div>
-        </section>
+        </section >
     )
 }
 

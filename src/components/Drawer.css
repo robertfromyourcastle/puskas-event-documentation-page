@@ -1,0 +1,374 @@
+.drawer-container {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    width: min(400px, 100vw);
+    height: 100vh;
+    padding: 40px 40px 32px;
+    border-left: 1px solid #343434;
+    background: #181818;
+    color: #ffffff;
+    font-family: "LiveNation", Arial, sans-serif;
+    box-sizing: border-box;
+    box-shadow: -18px 0 36px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+    animation: drawer-slide-in 180ms ease-out;
+}
+
+@keyframes drawer-slide-in {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+#closeDrawer {
+    position: absolute;
+    top: 18px;
+    left: 22px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #3a3a3a;
+    border-radius: 999px;
+    background: #242424;
+    color: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#closeDrawer:hover,
+#closeDrawer:focus-visible {
+    border-color: #3a3a3a;
+    background: #242424;
+    color: #ffffff;
+    outline: 0;
+}
+
+.drawer-header {
+    flex: 0 0 auto;
+    position: relative;
+    padding-right: 132px;
+    padding-top: 8px;
+    margin-bottom: 30px;
+}
+
+.drawer-header h3 {
+    margin: 0 0 14px;
+    color: #f2f4f8;
+    font-size: 22px;
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.drawer-header p {
+    margin: 0;
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+.drawer-header .date {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 124px;
+    padding: 5px 14px;
+    border: 1px solid #7b2434;
+    border-radius: 999px;
+    background: #521c28;
+    color: #ff164d;
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 800;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+#editTypeOfDay {
+    margin-left: 8px;
+    padding: 2px 6px;
+    border: 1px solid #3c3c3c;
+    border-radius: 4px;
+    background: #242424;
+    color: #bfbfbf;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#editTypeOfDay:hover,
+#editTypeOfDay:focus-visible {
+    border-color: #ff164d;
+    color: #ffffff;
+    outline: 0;
+}
+
+#typeOfDay {
+    width: 100%;
+    height: 36px;
+    margin: 8px 0;
+    padding: 0 10px;
+    border: 1px solid #3e3e3e;
+    border-radius: 6px;
+    background: #222222;
+    color: #ffffff;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+#saveTypeOfDay,
+#cancelTypeOfDay {
+    height: 32px;
+    margin-right: 8px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 5px;
+    color: #ffffff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#saveTypeOfDay {
+    background: #ed1745;
+}
+
+#cancelTypeOfDay {
+    background: #343434;
+}
+
+.schedule-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-right: -14px;
+    padding: 0 18px 24px 34px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.schedule-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.schedule-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.schedule-container::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #3f3f3f;
+}
+
+.happening-container {
+    position: relative;
+    max-width: 306px;
+    min-height: 44px;
+}
+
+.happening-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -28px;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: #5a5a5a;
+}
+
+.happening-container:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: -23px;
+    width: 2px;
+    height: calc(100% + 24px);
+    background: #555555;
+}
+
+.happening-container:has(+ .happening-container .time-now)::after {
+    height: calc(100% + 49px);
+}
+
+.happening-container:has(.time-now) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 10px 0 14px;
+    max-width: 282px;
+    min-height: 74px;
+    padding: 14px 24px;
+    border-radius: 7px;
+    background: #3a3a3a;
+    box-shadow: -4px 0 0 #e5e5e5;
+    box-sizing: border-box;
+}
+
+.happening-container:has(.time-now)::before {
+    top: 50%;
+    left: -29px;
+    width: 15px;
+    height: 15px;
+    transform: translateY(-50%);
+    background: #bdbdbd;
+}
+
+.happening-container:has(.time-now):not(:last-child)::after {
+    top: calc(50% + 8px);
+    left: -23px;
+    height: calc(50% + 30px);
+}
+
+.time,
+.time-now {
+    margin-bottom: 4px;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.happening-container:has(.time-now) .time-now {
+    color: #e8e8e8;
+}
+
+.happening-name {
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.25;
+    font-weight: 800;
+}
+
+#addNewScheduleBtn {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 48px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: 7px;
+    background: #ed1745;
+    color: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 12px 24px rgba(237, 23, 69, 0.18);
+}
+
+#addNewScheduleBtn::before {
+    content: "+";
+    margin-right: 24px;
+    font-size: 26px;
+    line-height: 0;
+    vertical-align: -3px;
+}
+
+#addNewScheduleBtn:hover,
+#addNewScheduleBtn:focus-visible {
+    background: #ff224f;
+    outline: 0;
+}
+
+.drawer-container form {
+    position: absolute;
+    right: 40px;
+    bottom: 96px;
+    left: 40px;
+    padding: 16px;
+    border: 1px solid #3c3c3c;
+    border-radius: 7px;
+    background: #232323;
+}
+
+.drawer-container form label {
+    display: block;
+    margin-bottom: 6px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.drawer-container form input {
+    width: 100%;
+    height: 36px;
+    margin: 0 0 12px;
+    padding: 0 10px;
+    border: 1px solid #464646;
+    border-radius: 5px;
+    background: #171717;
+    color: #ffffff;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.drawer-container .error-message {
+    margin-bottom: 10px;
+    color: #ff164d;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+#saveScheduleBtn,
+#cancelScheduleBtn {
+    height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 5px;
+    color: #ffffff;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#saveScheduleBtn {
+    background: #ed1745;
+}
+
+#cancelScheduleBtn {
+    position: absolute;
+    right: 56px;
+    bottom: 112px;
+    background: #3a3a3a;
+}
+
+@media (max-width: 520px) {
+    .drawer-container {
+        width: 100vw;
+        padding: 34px 24px 28px;
+    }
+
+    .drawer-header {
+        padding-right: 0;
+        padding-top: 34px;
+    }
+
+    .drawer-header .date {
+        right: auto;
+        left: 0;
+    }
+
+    #addNewScheduleBtn {
+        width: 100%;
+    }
+
+    .drawer-container form {
+        right: 24px;
+        left: 24px;
+    }
+}

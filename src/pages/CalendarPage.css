@@ -138,6 +138,73 @@ body {
     background: #242425;
 }
 
+.day-cell.--today .day-number {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    margin: -4px 0 7px -4px;
+    border-radius: 999px;
+    background: #ff164d;
+    color: #ffffff;
+    line-height: 1;
+    text-indent: -1px;
+    padding-top: 1px;
+    box-sizing: border-box;
+}
+
+.day-number {
+    margin-bottom: 7px;
+}
+
+.type-of-day {
+    display: block;
+    width: 100%;
+    height: 22px;
+    margin: 0 0 4px;
+    padding: 0 8px;
+    border: 0;
+    border-left: 4px solid #eeeeee;
+    border-radius: 2px;
+    background: #444444;
+    color: #ffffff;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 22px;
+    text-align: left;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.type-of-day:hover {
+    background: #505050;
+}
+
+.type-of-day:active,
+.type-of-day:focus {
+    background: #581e2a;
+    border-left-color: #ff164d;
+    color: #ff164d;
+    outline: 0;
+}
+
+.type-of-day:active .event-name,
+.type-of-day:focus .event-name {
+    color: #f1a1b4;
+}
+
+.event-name {
+    display: inline;
+    margin-left: 4px;
+    color: #dfdfdf;
+    font-size: 10px;
+    font-weight: 400;
+    text-transform: none;
+}
+
 .day-cell--muted {
     background: #343434;
     color: #c2c2c2;
@@ -150,6 +217,186 @@ body {
 .day-cell:focus-within {
     outline: 2px solid #ff164d;
     outline-offset: -2px;
+}
+
+button[command="show-modal"][commandfor="add-new-event"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    width: 263px;
+    height: 74px;
+    margin: 40px 0 96px 30px;
+    border: 0;
+    border-radius: 7px;
+    background: #ed1745;
+    color: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 14px 28px rgba(237, 23, 69, 0.16);
+}
+
+button[command="show-modal"][commandfor="add-new-event"] .plus-sign {
+    position: relative;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+    color: #ffffff;
+    font-size: 0;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+button[command="show-modal"][commandfor="add-new-event"] .plus-sign::before,
+button[command="show-modal"][commandfor="add-new-event"] .plus-sign::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 2px;
+    border-radius: 999px;
+    background: #ffffff;
+    transform: translate(-50%, -50%);
+}
+
+button[command="show-modal"][commandfor="add-new-event"] .plus-sign::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+button[command="show-modal"][commandfor="add-new-event"]:hover,
+button[command="show-modal"][commandfor="add-new-event"]:focus-visible {
+    background: #ff224f;
+    outline: 0;
+}
+
+button[command="show-modal"][commandfor="add-new-event"]:active {
+    transform: translateY(1px);
+}
+
+#add-new-event {
+    width: min(100% - 32px, 460px);
+    padding: 0;
+    border: 1px solid #2f2f2f;
+    border-left: 4px solid #ed1745;
+    border-radius: 8px;
+    background: #1a1a1a;
+    color: #ffffff;
+    font-family: "LiveNation", Arial, sans-serif;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+#add-new-event::backdrop {
+    background: rgba(0, 0, 0, 0.68);
+    backdrop-filter: blur(2px);
+}
+
+#add-new-event h2 {
+    margin: 0;
+    padding: 30px 32px 6px;
+    color: #ffffff;
+    font-size: 28px;
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+#add-new-event-form {
+    display: grid;
+    gap: 10px;
+    padding: 20px 32px 32px;
+}
+
+#add-new-event-form br {
+    display: none;
+}
+
+#add-new-event-form label {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+#add-new-event-form input {
+    width: 100%;
+    min-height: 46px;
+    margin: 0 0 8px;
+    padding: 0 14px;
+    border: 1px solid #353535;
+    border-bottom-color: #ffffff;
+    border-radius: 4px;
+    background: #131313;
+    color: #ffffff;
+    font: inherit;
+    outline: 0;
+    box-sizing: border-box;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+#add-new-event-form input:focus {
+    border-color: #ed1745;
+    background: #1f1f1f;
+    box-shadow: inset 0 0 0 1px #ed1745;
+}
+
+#add-new-event-form .error-message {
+    margin: -2px 0 8px;
+    padding: 8px 10px;
+    border-left: 3px solid #ffb3b1;
+    border-radius: 4px;
+    background: #6b1622;
+    color: #ffd7dc;
+    font-size: 13px;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+#save-btn,
+#cancel-modal-btn {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 4px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+#save-btn {
+    margin-top: 10px;
+    border: 1px solid #ed1745;
+    background: #ed1745;
+    color: #ffffff;
+}
+
+#save-btn:hover,
+#save-btn:focus-visible {
+    border-color: #ffb3b1;
+    background: #bf0028;
+    box-shadow: inset 0 0 0 1px #ffb3b1;
+    outline: 0;
+}
+
+#cancel-modal-btn {
+    border: 1px solid #4a4a4a;
+    background: #2b2b2d;
+    color: #ffffff;
+}
+
+#cancel-modal-btn:hover,
+#cancel-modal-btn:focus-visible {
+    border-color: #ffffff;
+    background: #353537;
+    outline: 0;
 }
 
 @media (max-width: 900px) {

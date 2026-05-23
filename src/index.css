@@ -2,6 +2,7 @@
 @import './pages/RegisterPage.css';
 @import './pages/Layout.css';
 @import './pages/CalendarPage.css';
+@import './components/Drawer.css';
 
 @font-face {
     font-family: "LiveNation";
