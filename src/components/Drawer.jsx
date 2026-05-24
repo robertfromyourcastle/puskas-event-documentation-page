@@ -4,10 +4,11 @@ import { useAuth } from "../context/AuthProvider";
 import { BASE_URL } from "../utils/globalVariables";
 import AddSchedule from "./AddSchedule";
 
-const currentTime = Temporal.Now.plainTimeISO("Europe/Budapest")
-const today = Temporal.Now.plainDateISO("Europe/Budapest")
 
 const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange, onAddSchedule, onDataChange }, ref) {
+    const currentTime = Temporal.Now.plainTimeISO("Europe/Budapest")
+    const today = Temporal.Now.plainDateISO("Europe/Budapest")
+
     const { date, id: eventId, typeOfDay, eventName, schedule } = eventDay
 
     const { user } = useAuth()

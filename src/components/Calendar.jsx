@@ -14,6 +14,8 @@ function Calendar({ events, onEventClicked }) {
     const [renderedMonth, setRenderedMonth] = useState(monthNumToWholeName(currentYearAndMonth.month))
     const [dayCellsToRender, setDayCellsToRender] = useState([]);
 
+
+    // not needed anymore
     const { selectedEvent, setSelectedEvent } = useOutletContext()
     const renderClickedEventDefault = selectedEvent ? selectedEvent.eventName : ""
     const [renderClickedEvent, setRenderClickedEvent] = useState(renderClickedEventDefault)

@@ -1,11 +1,11 @@
 import { useState } from "react"
 
-const currentTime = Temporal.Now.plainTimeISO("Europe/Budapest")
-const hours = `${currentTime.hour}`
-const minutes = `${currentTime.minute}`
-const hourAndMinutes = `${hours.padStart(2, "0")}:${minutes.padStart(2, "0")}`
-
 function AddSchedule({ onCancel, onSubmit }) {
+    const currentTime = Temporal.Now.plainTimeISO("Europe/Budapest")
+    const hours = `${currentTime.hour}`
+    const minutes = `${currentTime.minute}`
+    const hourAndMinutes = `${hours.padStart(2, "0")}:${minutes.padStart(2, "0")}`
+
     const [time, setTime] = useState(hourAndMinutes)
     const [happening, setHappening] = useState("");
     const [errorMsg, setErrorMSg] = useState("");
