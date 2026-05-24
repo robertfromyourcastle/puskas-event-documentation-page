@@ -1,7 +1,7 @@
 {
     "events": {
         "$pushKey": {
-            "name": "Event Name",
+            "eventName": "Event Name",
             "startDate": "YYYY-MM-DD",
             "endDate": "YYYY-MM-DD",
             "calendar": {
@@ -72,5 +72,23 @@
                 "key": "value"
             }
         }
+    },
+    "wristbandTypes": {
+        "GA": "General Standing",
+        "FLOOR": "Floor",
+        "BUILDING": "Builder/buldozer"
+    },
+    "parkingPassTypes": {
+        "west": "Házban - NYUGATI",
+        "sport": "Istvánmezei Sportpálya (kutyafej)",
+        "smallStadium": "Istvánmezei Kisstadion"
+    },
+    "cateringPassTypes": {
+        "breakfast": "Breakfast",
+        "breakfastV": "Vegan breakfast",
+        "lunch": "Lunch",
+        "lunchV": "Vegan lunch",
+        "dinner": "Dinner",
+        "dinnerV": "Vegan dinner"
     }
 }

@@ -7,8 +7,8 @@ import AddSchedule from "./AddSchedule";
 const currentTime = Temporal.Now.plainTimeISO("Europe/Budapest")
 const today = Temporal.Now.plainDateISO("Europe/Budapest")
 
-const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange, onAddSchedule }, ref) {
-    const { date, id, typeOfDay, eventName, schedule } = eventDay
+const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange, onAddSchedule, onDataChange }, ref) {
+    const { date, id: eventId, typeOfDay, eventName, schedule } = eventDay
 
     const { user } = useAuth()
 
@@ -17,7 +17,7 @@ const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange,
     const [scheduleToRender, setScheduleToRender] = useState(() => convertData(schedule))
 
     const [isEditTypeOfDay, setIsEditTypeOfDay] = useState(false);
-    const [typeOfDayInput, setTypeOfDayInput] = useState("");
+    const [typeOfDayInput, setTypeOfDayInput] = useState(typeOfDay);
     const [nowHappening, setNowHappening] = useState(null);
 
     const [isAddSchedule, setIsAddSchedule] = useState(false);
@@ -34,25 +34,31 @@ const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange,
     useEffect(() => {
 
         if (Temporal.PlainDate.from(date).equals(today)) {
-            const now = scheduleToRender.findLast(happening => Temporal.PlainTime.compare(Temporal.PlainTime.from({ hour: happening.time.slice(0, 2) }), currentTime))
+            const now = scheduleToRender.findLast(happening => {
+                const happeningTime = Temporal.PlainTime.from({ hour: happening.time.slice(0, 2) })
+                const beforeOrAfterCurrentTime = Temporal.PlainTime.compare(currentTime, happeningTime)
+                return beforeOrAfterCurrentTime >= 0
+            })
             setNowHappening(now)
         }
 
     }, [schedule, scheduleToRender])
 
-    function handleEditTypeOfDay() {
+    function handleEditTypeOfDay(e) {
+        e.stopPropagation()
         setIsEditTypeOfDay(true)
     }
 
-    function handleCancelEditTypeOfDay() {
+    function handleCancelEditTypeOfDay(e) {
+        e.stopPropagation();
         setIsEditTypeOfDay(false)
-        setTypeOfDayInput("");
+        setTypeOfDayInput(typeOfDay);
     }
 
     async function handleSaveTypeOfDay() {
         try {
             const userToken = await user.getIdToken()
-            const response = await fetch(`${BASE_URL}events/${id}/calendar/${date}.json?auth=${userToken}`, {
+            const response = await fetch(`${BASE_URL}events/${eventId}/calendar/${date}.json?auth=${userToken}`, {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ typeOfDay: typeOfDayInput })
@@ -61,7 +67,8 @@ const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange,
             if (response.ok) {
                 const data = await response.json();
                 setTypeOfDayToRender(typeOfDayInput)
-                onTypeChange(typeOfDayInput)
+                // onTypeChange()
+                onDataChange();
                 console.log("Patch successful")
                 setIsEditTypeOfDay(false)
             } else {
@@ -77,7 +84,7 @@ const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange,
         const scheduleToPost = { time, happening }
         try {
             const userToken = await user.getIdToken()
-            const response = await fetch(`${BASE_URL}events/${id}/calendar/${date}/schedule.json?auth=${userToken}`, {
+            const response = await fetch(`${BASE_URL}events/${eventId}/calendar/${date}/schedule.json?auth=${userToken}`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(scheduleToPost)
@@ -85,12 +92,33 @@ const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange,
 
             if (response.ok) {
                 const data = await response.json();
-                setScheduleToRender(current => [...current, { id: data, ...scheduleToPost }])
-                onAddSchedule();
+                setScheduleToRender(current => [...current, { id: data.name, ...scheduleToPost }])
+                // onAddSchedule();
+                onDataChange()
                 console.log("Post successful")
                 setIsAddSchedule(false)
             } else {
                 throw new Error("Could not save the edit")
+            }
+
+        } catch (error) {
+            console.error(error.message)
+        }
+    }
+
+    async function handleHappeningDelete(happeningId) {
+        try {
+            const userToken = await user.getIdToken()
+            const response = await fetch(`${BASE_URL}events/${eventId}/calendar/${date}/schedule/${happeningId}.json?auth=${userToken}`, {
+                method: "DELETE"
+            })
+
+            if (response.ok) {
+                setScheduleToRender(current => current.filter(happening => happening.id !== happeningId))
+                onDataChange()
+                console.log("Delete successful")
+            } else {
+                throw new Error("Could not delete");
             }
 
         } catch (error) {
@@ -107,7 +135,7 @@ const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange,
         <div className='drawer-container' ref={ref}>
             <button id='closeDrawer' onClick={handleClose}>X</button><br />
             <div className="drawer-header">
-                <h3>Daily Details</h3>
+                <h3>{eventDay.eventName}</h3>
                 {isEditTypeOfDay ? (
                     <>
                         <label htmlFor="typeOfDay">Type: </label>
@@ -130,6 +158,7 @@ const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange,
                                 <div className="time">{happening.time}</div>
                             )}
                             <div className="happening-name">{happening.happening}</div>
+                            <button className="delete-schedule-btn" type="button" onClick={() => handleHappeningDelete(happening.id)}>-</button>
                         </div>
                     ))}
                 </div>

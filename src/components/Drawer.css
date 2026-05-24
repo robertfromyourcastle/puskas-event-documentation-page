@@ -176,7 +176,8 @@
 
 .happening-container {
     position: relative;
-    max-width: 306px;
+    width: 100%;
+    max-width: 282px;
     min-height: 44px;
 }
 
@@ -252,6 +253,37 @@
     font-size: 13px;
     line-height: 1.25;
     font-weight: 800;
+}
+
+.delete-schedule-btn {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0 0 2px;
+    border: 2px solid #e21836;
+    border-radius: 999px;
+    background: transparent;
+    color: #e21836;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    box-sizing: border-box;
+    transform: translateY(-50%);
+}
+
+.delete-schedule-btn:hover,
+.delete-schedule-btn:focus-visible {
+    border-color: #e21836;
+    background: #581e2a;
+    color: #e21836;
+    outline: 0;
 }
 
 #addNewScheduleBtn {

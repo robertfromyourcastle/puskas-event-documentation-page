@@ -42,7 +42,7 @@ nav a {
     transition: color 160ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
 }
 
-nav a:first-child {
+nav .home-btn {
     flex: 0 0 auto;
     width: clamp(132px, 12vw, 176px);
     min-height: 44px;
@@ -54,7 +54,7 @@ nav a:first-child {
     background: url("../../assets/LN_Logo_Primary_Red.png") left center / contain no-repeat;
 }
 
-nav a:first-child img {
+nav .home-btn img {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -64,7 +64,7 @@ nav a:first-child img {
     opacity: 0;
 }
 
-nav a:not(:first-child)::after {
+nav .page::after {
     content: "";
     position: absolute;
     right: 0;
@@ -77,13 +77,13 @@ nav a:not(:first-child)::after {
     transition: transform 160ms ease;
 }
 
-nav a:not(:first-child):hover,
-nav a:not(:first-child):focus-visible {
+nav .page:hover,
+nav .page:focus-visible {
     color: #ffb3b1;
 }
 
-nav a:not(:first-child):hover::after,
-nav a:not(:first-child):focus-visible::after {
+nav .page:hover::after,
+nav .page:focus-visible::after {
     transform: scaleX(1);
 }
 
@@ -109,7 +109,7 @@ nav p {
     border-radius: 8px;
 }
 
-nav p + a {
+nav .log-out-btn {
     justify-content: center;
     min-width: 116px;
     min-height: 44px;
@@ -121,12 +121,12 @@ nav p + a {
     box-shadow: inset 0 0 0 2px #000000;
 }
 
-nav p + a::after {
+nav .log-out-btn::after {
     display: none;
 }
 
-nav p + a:hover,
-nav p + a:focus-visible {
+nav .log-out-btn:hover,
+nav .log-out-btn:focus-visible {
     color: #ffffff;
     background: #e21836;
     border-color: #ffb3b1;
@@ -181,7 +181,7 @@ nav .register-button:focus-visible {
         padding: 10px 16px;
     }
 
-    nav a:first-child {
+    nav .home-btn {
         flex-basis: 100%;
         width: 156px;
         margin-right: 0;
@@ -208,7 +208,7 @@ nav .register-button:focus-visible {
         font-size: 13px;
     }
 
-    nav a:first-child {
+    nav .home-btn {
         font-size: 22px;
     }
 
@@ -217,7 +217,7 @@ nav .register-button:focus-visible {
         flex: 1 1 100%;
     }
 
-    nav p + a {
+    nav .log-out-btn {
         min-width: 0;
         flex: 1 1 100%;
     }

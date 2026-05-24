@@ -1,16 +1,26 @@
 import { useState, useEffect } from "react"
+import { useOutletContext } from "react-router-dom"
 import { monthNumToWholeName } from "../utils/globalVariables"
 import { daysHeader } from "../utils/globalVariables"
 
 
 function Calendar({ events, onEventClicked }) {
     const currentYearAndMonth = Temporal.Now.plainDateISO("Europe/Budapest").toPlainYearMonth()
+
     const [fetchedEvents, setFetchedEvents] = useState(events)
     const [selectedYearAndMonth, setSelectedYearAndMonth] = useState(currentYearAndMonth)
+
     const [renderedYear, setRenderedYear] = useState(currentYearAndMonth.year)
     const [renderedMonth, setRenderedMonth] = useState(monthNumToWholeName(currentYearAndMonth.month))
     const [dayCellsToRender, setDayCellsToRender] = useState([]);
-    const [renderClickedEvent, setRenderClickedEvent] = useState("") //this will have the name of the event selected from the event selector as default
+
+    const { selectedEvent, setSelectedEvent } = useOutletContext()
+    const renderClickedEventDefault = selectedEvent ? selectedEvent.eventName : ""
+    const [renderClickedEvent, setRenderClickedEvent] = useState(renderClickedEventDefault)
+
+    useEffect(() => {
+        setRenderClickedEvent(renderClickedEventDefault);
+    }, [selectedYearAndMonth])
 
     useEffect(() => {
         setFetchedEvents(events)
@@ -57,7 +67,7 @@ function Calendar({ events, onEventClicked }) {
         }
 
         setDayCellsToRender(dayCells)
-    }, [selectedYearAndMonth])
+    }, [selectedYearAndMonth, events])
 
     function handlePrev() {
         if (selectedYearAndMonth.month === 1) {
@@ -92,7 +102,6 @@ function Calendar({ events, onEventClicked }) {
         <section className="calendar-box">
             <div className="calendar-header">
                 <h3 className="headline">{renderedMonth} {renderedYear}</h3>
-                <p className="clicked-event-name">{renderClickedEvent}</p>
                 <div className="month-selector">
                     <button onClick={handlePrev}>‹</button>
                     <button onClick={handleCurrent}>Current</button>

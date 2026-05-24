@@ -11,7 +11,7 @@ import Drawer from '../components/Drawer'
 function CalendarPage() {
     const { user } = useAuth();
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-    const [clickedEvent, setClickedEvent] = useState(null) //this default will come from the event selector
+    const [clickedEvent, setClickedEvent] = useState(null)
 
     const [refreshKey, setRefreshKey] = useState(0)
     const [events, setEvents, loading] = useGetData("events", null, refreshKey)
@@ -102,12 +102,16 @@ function CalendarPage() {
 
     return (
         <>
-            {loading ? (<Loading />) : (<Calendar events={events} onEventClicked={handleDrawerOpen} />)}
-            <button command="show-modal" commandfor="add-new-event"><span className='plus-sign'>+</span> Add New Event</button>
-            <dialog id='add-new-event'>
-                <NewEventForm onSave={createNewEventPost} />
-            </dialog>
-            {isDrawerOpen && <Drawer eventDay={clickedEvent} handleClose={handleDrawerClose} onTypeChange={handleDataChanged} onAddSchedule={handleDataChanged} ref={drawerRef} />}
+            {loading ? (<Loading />) : (
+                <>
+                    <Calendar events={events} onEventClicked={handleDrawerOpen} />
+                    <button command="show-modal" commandfor="add-new-event"><span className='plus-sign'>+</span> Add New Event</button>
+                    <dialog id='add-new-event'>
+                        <NewEventForm onSave={createNewEventPost} />
+                    </dialog>
+                </>
+            )}
+            {isDrawerOpen && <Drawer eventDay={clickedEvent} handleClose={handleDrawerClose} ref={drawerRef} onDataChange={handleDataChanged} />}
         </>
     )
 }
