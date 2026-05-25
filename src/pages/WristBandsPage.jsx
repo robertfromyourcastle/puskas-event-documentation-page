@@ -1,8 +1,11 @@
+import PassDocumentingForm from "../components/PassDocumentingForm"
 
-function WristBands() {
+function Wristbands() {
     return (
-        <div>WristBands</div>
+        <>
+            <PassDocumentingForm getTypesEndpoint={"wristbandTypes"} postEndpoint={"wristbands"} />
+        </>
     )
 }
 
-export default WristBands
+export default Wristbands

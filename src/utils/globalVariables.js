@@ -69,3 +69,13 @@ export function dateToRenderWithAbbr(date) {
     const dateToRender = `${dayOfWeek}, ${month} ${temporalObj.day}`
     return dateToRender
 }
+
+export function convertTypesIntoArrayOfObj(data) {
+    const typesArray = []
+    Object.entries(data).forEach((keyValuePairArray => {
+        const key = keyValuePairArray[0]
+        const value = keyValuePairArray[1]
+        typesArray.push(value)
+    }))
+    return typesArray
+}

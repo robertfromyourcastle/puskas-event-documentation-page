@@ -1,0 +1,118 @@
+.pass-documenting-container {
+    width: min(100% - 32px, 520px);
+    margin: clamp(32px, 7vh, 72px) auto;
+    padding: 32px;
+    border: 1px solid #2f2f2f;
+    border-left: 4px solid #e21836;
+    border-radius: 8px;
+    background: #1a1a1a;
+    color: #ffffff;
+    font-family: "LiveNation", Arial, sans-serif;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    box-sizing: border-box;
+}
+
+.pass-documenting-container form {
+    display: grid;
+    gap: 10px;
+}
+
+.pass-documenting-container br {
+    display: none;
+}
+
+.pass-documenting-container label {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.pass-documenting-container input,
+.pass-documenting-container textarea {
+    width: 100%;
+    border: 1px solid #353535;
+    border-bottom-color: #ffffff;
+    border-radius: 4px;
+    background: #131313;
+    color: #ffffff;
+    font: inherit;
+    outline: 0;
+    box-sizing: border-box;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.pass-documenting-container input {
+    min-height: 46px;
+    margin: 0 0 8px;
+    padding: 0 14px;
+}
+
+.pass-documenting-container textarea {
+    min-height: 112px;
+    margin: 0 0 8px;
+    padding: 12px 14px;
+    resize: vertical;
+}
+
+.pass-documenting-container input:focus,
+.pass-documenting-container textarea:focus {
+    border-color: #e21836;
+    background: #1f1f1f;
+    box-shadow: inset 0 0 0 1px #e21836;
+}
+
+.pass-documenting-container input::placeholder,
+.pass-documenting-container textarea::placeholder {
+    color: #727373;
+}
+
+.pass-documenting-container .error-message {
+    margin: -2px 0 8px;
+    padding: 8px 10px;
+    border-left: 3px solid #ffb3b1;
+    border-radius: 4px;
+    background: #6b1622;
+    color: #ffd7dc;
+    font-size: 13px;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+#pass-document-btn {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 10px;
+    border: 1px solid #e21836;
+    border-radius: 4px;
+    background: #e21836;
+    color: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+#pass-document-btn:hover,
+#pass-document-btn:focus-visible {
+    border-color: #ffb3b1;
+    background: #bf0028;
+    box-shadow: inset 0 0 0 1px #ffb3b1;
+    outline: 0;
+}
+
+#pass-document-btn:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 520px) {
+    .pass-documenting-container {
+        width: calc(100% - 32px);
+        margin-block: 24px;
+        padding: 24px 20px;
+    }
+}

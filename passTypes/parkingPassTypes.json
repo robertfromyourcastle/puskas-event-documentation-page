@@ -1,5 +1,14 @@
 {
-    "west": "Házban - NYUGATI",
-    "sport": "Istvánmezei Sportpálya (kutyafej)",
-    "smallStadium": "Istvánmezei Kisstadion"
+    "type1": {
+        "abbr": "P0A",
+        "name": "Inside House West - Gate XIV. P0A"
+    },
+    "type2": {
+        "abbr": "P2B",
+        "name": "Istvánmezei Sportpálya (kutyafej) - Gate XV. P2B"
+    },
+    "type3": {
+        "abbr": "P2A",
+        "name": "Istvánmezei Kisstadion előtt - Gate XV. P2A"
+    }
 }

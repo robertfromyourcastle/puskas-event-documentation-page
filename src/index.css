@@ -2,6 +2,9 @@
 @import './pages/RegisterPage.css';
 @import './pages/Layout.css';
 @import './pages/CalendarPage.css';
+@import './pages/WristbandsPage.css';
+@import './pages/CateringPage.css';
+@import './pages/ParkingPage.css';
 @import './components/Drawer.css';
 
 @font-face {

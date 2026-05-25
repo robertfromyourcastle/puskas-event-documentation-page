@@ -1,8 +1,26 @@
 {
-    "breakfast": "Breakfast",
-    "veganBreakfast": "Vegan breakfast",
-    "lunch": "Lunch",
-    "veganLunch": "Vegan lunch",
-    "dinner": "Dinner",
-    "veganDinner": "Vegan dinner"
+    "type1": {
+        "abbr": "breakfast",
+        "name": "Breakfast"
+    },
+    "type2": {
+        "abbr": "veganBreakfast",
+        "name": "Vegan breakfast"
+    },
+    "type3": {
+        "abbr": "lunch",
+        "name": "Lunch"
+    },
+    "type4": {
+        "abbr": "veganLunch",
+        "name": "Vegan lunch"
+    },
+    "type5": {
+        "abbr": "dinner",
+        "name": "Dinner"
+    },
+    "type6": {
+        "abbr": "veganDinner",
+        "name": "Vegan dinner"
+    }
 }

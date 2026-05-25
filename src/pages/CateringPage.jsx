@@ -1,7 +1,10 @@
+import PassDocumentingForm from "../components/PassDocumentingForm"
 
 function CateringPage() {
     return (
-        <div>CateringPage</div>
+        <>
+            <PassDocumentingForm getTypesEndpoint={"cateringPassTypes"} postEndpoint={"catering"} />
+        </>
     )
 }
 

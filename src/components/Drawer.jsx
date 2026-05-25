@@ -36,7 +36,7 @@ const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange,
 
         if (Temporal.PlainDate.from(date).equals(today)) {
             const now = scheduleToRender.findLast(happening => {
-                const happeningTime = Temporal.PlainTime.from({ hour: happening.time.slice(0, 2) })
+                const happeningTime = Temporal.PlainTime.from({ hour: happening.time.slice(0, 2), minute: happening.time.slice(3) })
                 const beforeOrAfterCurrentTime = Temporal.PlainTime.compare(currentTime, happeningTime)
                 return beforeOrAfterCurrentTime >= 0
             })
@@ -68,7 +68,6 @@ const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange,
             if (response.ok) {
                 const data = await response.json();
                 setTypeOfDayToRender(typeOfDayInput)
-                // onTypeChange()
                 onDataChange();
                 console.log("Patch successful")
                 setIsEditTypeOfDay(false)
@@ -94,7 +93,6 @@ const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange,
             if (response.ok) {
                 const data = await response.json();
                 setScheduleToRender(current => [...current, { id: data.name, ...scheduleToPost }])
-                // onAddSchedule();
                 onDataChange()
                 console.log("Post successful")
                 setIsAddSchedule(false)

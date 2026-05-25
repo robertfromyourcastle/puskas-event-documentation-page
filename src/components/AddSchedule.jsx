@@ -14,7 +14,7 @@ function AddSchedule({ onCancel, onSubmit }) {
         e.preventDefault()
         setErrorMSg("")
 
-        if (happening) {
+        if (happening.trim()) {
             onSubmit(time, happening)
         } else {
             setErrorMSg("Don't forget to describe the happening!")

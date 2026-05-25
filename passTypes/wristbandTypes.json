@@ -1,6 +1,18 @@
 {
-    "GA": "General Standing",
-    "FLOOR": "Floor",
-    "BUILDING": "Builder/buldozer",
-    "SHOWDAY": "Showday working"
+    "type1": {
+        "abbr": "GA",
+        "name": "GA Standing"
+    },
+    "type2": {
+        "abbr": "FLOOR",
+        "name": "Floor"
+    },
+    "type3": {
+        "abbr": "BUILDING",
+        "name": "Build-up day"
+    },
+    "type4": {
+        "abbr": "SHOWDAY",
+        "name": "Showday working"
+    }
 }

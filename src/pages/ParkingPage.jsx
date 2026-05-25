@@ -1,7 +1,11 @@
+import PassDocumentingForm from "../components/PassDocumentingForm"
 
 function ParkingPage() {
     return (
-        <div>ParkingPage</div>
+        <>
+            <PassDocumentingForm getTypesEndpoint={"parkingPassTypes"} postEndpoint={"parking"} />
+            {/* pereces - temporary pass pdf generating component */}
+        </>
     )
 }
 

@@ -1,6 +1,5 @@
 import { divide } from "firebase/firestore/pipelines";
 import { useState } from "react"
-import AddNewDay from "./AddNewDay";
 
 function NewEventForm({ onSave }) {
     const [eventName, setEventName] = useState("");
@@ -13,15 +12,8 @@ function NewEventForm({ onSave }) {
         e.preventDefault();
         setNameErrorMsg("");
         setDateErrorMsg("");
-        if (eventName && startDate < endDate) {
-            onSave({ eventName, startDate, endDate })
-            setEventName("")
-            setStartDate(Temporal.Now.plainDateISO('Europe/Budapest').toString())
-            setEndDate(Temporal.Now.plainDateISO('Europe/Budapest').add({ days: 1 }).toString())
-            document.getElementById("add-new-event").close()
-        }
 
-        if (eventName === "") {
+        if (eventName.trim() === "") {
             setNameErrorMsg("Don't forget to give a name to the event!")
         }
 
@@ -29,6 +21,21 @@ function NewEventForm({ onSave }) {
             setDateErrorMsg("The end date can't be before the start date!")
         }
 
+        if (eventName.trim() && startDate < endDate) {
+            onSave({ eventName, startDate, endDate })
+            setEventName("")
+            setStartDate(Temporal.Now.plainDateISO('Europe/Budapest').toString())
+            setEndDate(Temporal.Now.plainDateISO('Europe/Budapest').add({ days: 1 }).toString())
+            document.getElementById("add-new-event").close()
+        }
+
+    }
+
+    function handleModalClose() {
+        setEventName("")
+        setStartDate(Temporal.Now.plainDateISO('Europe/Budapest').toString())
+        setEndDate(Temporal.Now.plainDateISO('Europe/Budapest').add({ days: 1 }).toString())
+        document.getElementById("add-new-event").close()
     }
 
     return (
@@ -44,7 +51,7 @@ function NewEventForm({ onSave }) {
                 <input type="date" id="endDate" onChange={(e) => setEndDate(e.target.value)} value={endDate} /><br />
                 {dateErrorMsg && <div className="error-message">{dateErrorMsg}</div>}
                 <button type="submit" id="save-btn">Save</button><br />
-                <button type="button" command="close" commandfor="add-new-event" id="cancel-modal-btn">Back</button>
+                <button type="button" id="cancel-modal-btn" onClick={handleModalClose}>Back</button>
             </form>
         </>
     )
