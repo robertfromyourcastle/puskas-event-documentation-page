@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 
 import CountingNumber from '../components/CountingNumber';
+import liveNationBlackLogo from '../../assets/logo/LN_Logo_Primary_Black.png';
 
 function HomePage() {
     const { selectedEvent } = useOutletContext();
@@ -39,10 +40,10 @@ function HomePage() {
 
     return (
         <div className='landing-post-container'>
-            <img src="assets\logo\LN_Logo_Primary_Black.png" alt="" className='landing-post-logo' />
+            <img src={liveNationBlackLogo} alt="" className='landing-post-logo' />
             {selectedEvent && (
                 <>
-                    <h2 className='currently-selected-event'>{selectedEvent?.eventName}</h2>
+                    <h2 className='selected-event'>{selectedEvent?.eventName}</h2>
                     <h3 className='tickets'>Tickets:</h3>
                     <ul>
                         <li>
