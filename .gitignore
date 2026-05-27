@@ -8,6 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 plans
+pereces
 node_modules
 dist
 dist-ssr

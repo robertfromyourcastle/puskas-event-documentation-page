@@ -1,20 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
+import { useOutletContext } from 'react-router-dom'
 import { BASE_URL } from '../utils/globalVariables'
 import { useAuth } from '../context/AuthProvider'
-import useGetData from '../utils/useGetData'
 
 import Calendar from '../components/Calendar'
 import NewEventForm from '../components/NewEventForm'
 import Loading from '../components/Loading'
 import Drawer from '../components/Drawer'
+import SearchForDeleteEvent from '../components/SearchForDeleteEvent'
 
 function CalendarPage() {
     const { user } = useAuth();
+    const { events, setEvents, loading, handleDataChange } = useOutletContext()
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
     const [clickedEvent, setClickedEvent] = useState(null)
-
-    const [refreshKey, setRefreshKey] = useState(0)
-    const [events, setEvents, loading] = useGetData("events", null, refreshKey)
+    const [isDeleteSearch, setIsDeleteSearch] = useState(false)
 
     const drawerRef = useRef(null)
 
@@ -60,6 +60,9 @@ function CalendarPage() {
             startDate,
             endDate,
             calendar: calendarObj,
+            parking: {
+                latestTemporaryPassNumber: 0
+            }
         }
 
         try {
@@ -82,6 +85,25 @@ function CalendarPage() {
         }
     }
 
+    async function deleteEvent(id) {
+        try {
+            const userToken = await user.getIdToken()
+            const response = await fetch(`${BASE_URL}events/${id}.json?auth=${userToken}`, {
+                method: "DELETE"
+            })
+
+            if (response.ok) {
+                // setEvents(current => current.filter(event => event.id !== id))
+                handleDataChange()
+                console.log("Delete successful")
+            } else {
+                throw new Error("Could not delete")
+            }
+        } catch (error) {
+            console.error(error.message)
+        }
+    }
+
     function handleDrawerOpen(date, eventDay) {
         if (isDrawerOpen) {
             setIsDrawerOpen(false);
@@ -96,8 +118,8 @@ function CalendarPage() {
         setIsDrawerOpen(false);
     }
 
-    function handleDataChanged() {
-        setRefreshKey(key => key + 1)
+    function handleDeleteEvent(id) {
+        deleteEvent(id)
     }
 
     return (
@@ -109,9 +131,11 @@ function CalendarPage() {
                     <dialog id='add-new-event'>
                         <NewEventForm onSave={createNewEventPost} />
                     </dialog>
+                    <button className='delete-event-btn' onClick={() => setIsDeleteSearch(true)}><span className='minus-sign'>-</span>Delete Event</button>
+                    {isDeleteSearch && <SearchForDeleteEvent onDelete={handleDeleteEvent} onBack={() => setIsDeleteSearch(false)} />}
                 </>
             )}
-            {isDrawerOpen && <Drawer eventDay={clickedEvent} handleClose={handleDrawerClose} ref={drawerRef} onDataChange={handleDataChanged} />}
+            {isDrawerOpen && <Drawer eventDay={clickedEvent} handleClose={handleDrawerClose} ref={drawerRef} onDataChange={handleDataChange} />}
         </>
     )
 }

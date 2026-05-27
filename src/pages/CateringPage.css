@@ -1,3 +1,9 @@
+.currently-selected-event {
+    color: #e21836;
+    margin-top: 0.33em;
+    margin-bottom: 1.13em;
+}
+
 .pass-documenting-container {
     width: min(100% - 32px, 520px);
     margin: clamp(32px, 7vh, 72px) auto;

@@ -221,6 +221,7 @@ body {
 
 button[command="show-modal"][commandfor="add-new-event"] {
     display: inline-flex;
+    vertical-align: top;
     align-items: center;
     justify-content: center;
     gap: 22px;
@@ -277,6 +278,210 @@ button[command="show-modal"][commandfor="add-new-event"]:focus-visible {
 
 button[command="show-modal"][commandfor="add-new-event"]:active {
     transform: translateY(1px);
+}
+
+.delete-event-btn {
+    display: inline-flex;
+    vertical-align: top;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    width: 263px;
+    height: 74px;
+    margin: 40px 0 96px 20px;
+    border: 1px solid #4a4a4a;
+    border-radius: 7px;
+    background: #2b2b2d;
+    color: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.16);
+}
+
+.delete-event-btn .minus-sign {
+    position: relative;
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #e21836;
+    border-radius: 999px;
+    color: #e21836;
+    font-size: 0;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+.delete-event-btn .minus-sign::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 2px;
+    border-radius: 999px;
+    background: #e21836;
+    transform: translate(-50%, -50%);
+}
+
+.delete-event-btn:hover,
+.delete-event-btn:focus-visible {
+    border-color: #e21836;
+    background: #3a2529;
+    outline: 0;
+}
+
+.delete-event-container {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: min(100% - 32px, 420px);
+    padding: 16px;
+    border: 1px solid #3c3c3c;
+    border-left: 4px solid #e21836;
+    border-radius: 7px;
+    background: #232323;
+    color: #ffffff;
+    font-family: "LiveNation", Arial, sans-serif;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    transform: translateX(-50%);
+    box-sizing: border-box;
+}
+
+.delete-event-container label {
+    grid-column: 1 / -1;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.delete-event-container #search {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid #464646;
+    border-bottom-color: #ffffff;
+    border-radius: 5px;
+    background: #171717;
+    color: #ffffff;
+    font: inherit;
+    outline: 0;
+    box-sizing: border-box;
+}
+
+.delete-event-container #search:focus {
+    border-color: #e21836;
+    background: #1f1f1f;
+    box-shadow: inset 0 0 0 1px #e21836;
+}
+
+.scrollable-event-list-max-height-200px {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 8px;
+    max-height: 220px;
+    padding-right: 6px;
+    overflow-y: auto;
+}
+
+.scrollable-event-list-max-height-200px::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollable-event-list-max-height-200px::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollable-event-list-max-height-200px::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #4a4a4a;
+}
+
+.event-card,
+.event-card-selected {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #3a3a3a;
+    border-radius: 6px;
+    background: #1a1a1a;
+    color: #ffffff;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.event-card:hover,
+.event-card:focus-visible {
+    border-color: #666666;
+    background: #262626;
+    outline: 0;
+}
+
+.event-card-selected {
+    border-color: #e21836;
+    background: #2a171b;
+    box-shadow: inset 0 0 0 1px #e21836;
+}
+
+.event-card .event-name,
+.event-card-selected .event-name {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.event-card .details,
+.event-card-selected .details {
+    margin: 4px 0 0;
+    color: #c9c9c9;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.delete-event-confirm-btn,
+.cancel-delete-event-btn {
+    min-height: 38px;
+    border: 0;
+    border-radius: 5px;
+    color: #ffffff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.delete-event-confirm-btn {
+    background: #e21836;
+}
+
+.delete-event-confirm-btn:hover,
+.delete-event-confirm-btn:focus-visible {
+    background: #bf0028;
+    outline: 0;
+}
+
+.cancel-delete-event-btn {
+    background: #3a3a3a;
+}
+
+.cancel-delete-event-btn:hover,
+.cancel-delete-event-btn:focus-visible {
+    background: #4a4a4a;
+    outline: 0;
 }
 
 #add-new-event {
@@ -421,5 +626,13 @@ button[command="show-modal"][commandfor="add-new-event"]:active {
 
     .calendar-grid {
         min-width: 840px;
+    }
+
+    .delete-event-btn {
+        margin: 40px 0 32px 20px;
+    }
+
+    .delete-event-container {
+        bottom: 18px;
     }
 }

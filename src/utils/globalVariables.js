@@ -79,3 +79,20 @@ export function convertTypesIntoArrayOfObj(data) {
     }))
     return typesArray
 }
+
+export const toastMessagesForSavedData = [
+    // Crisp & Standard
+  "Data secured. Your changes have been successfully recorded.",
+  "Success! Data has been saved and documented.",
+  "Saved. The information was recorded successfully.",
+
+  // Action-Oriented
+  "Logs updated. Your data documentation is complete.",
+  "Done! Everything has been perfectly filed away.",
+  "Entry locked in. Your records are now up to date.",
+
+  // Enthusiastic & Friendly
+  "All set! Your data has been safely documented.",
+  "Success! That data is officially on the books.",
+  "Nice work! Your information is safely tucked into the archives."
+]

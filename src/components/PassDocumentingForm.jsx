@@ -1,15 +1,15 @@
 import { useOutletContext } from "react-router-dom"
 import { useAuth } from "../context/AuthProvider"
-import { BASE_URL, convertTypesIntoArrayOfObj } from "../utils/globalVariables";
+import { BASE_URL, convertTypesIntoArrayOfObj, toastMessagesForSavedData } from "../utils/globalVariables";
 import { useEffect, useState } from "react";
-import useGetData from "../utils/useGetData";
+import toast, { Toaster } from 'react-hot-toast'
 
 import Loading from "./Loading";
 
 function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
     //context needed
     const { user } = useAuth()
-    const { selectedEvent, setSelectedEvent } = useOutletContext()
+    const { selectedEvent } = useOutletContext()
     const [passTypes, setPassTypes] = useState([])
 
     //input states
@@ -43,7 +43,7 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
             }
         }
         getTypes()
-    }, [])
+    }, [getTypesEndpoint, user])
 
 
     async function createPassDocPost() {
@@ -54,7 +54,7 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
             const response = await fetch(`${BASE_URL}events/${selectedEvent.id}/${postEndpoint}.json?auth=${userToken}`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ name, amount, plusInfo, date, selectedType })
+                body: JSON.stringify({ name, amount: Number(amount), plusInfo, date, selectedType })
             })
 
             if (response.ok) {
@@ -63,6 +63,16 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
                 setPlusInfo("")
                 setSelectedType("")
                 console.log("Post successful")
+                toast.success(succesfulRandomToastMsg, {
+                    position: "bottom-center",
+                    duration: 3000,
+                    style: {
+                        background: "#2f2f2f",
+                        color: "#ffffff",
+                        fontFamily: "Livenation",
+                        fontStyle: "normal"
+                    }
+                })
             } else {
                 setPostErrMsg("Something went wrong, could not document")
                 throw new Error("Could not save the record")
@@ -73,8 +83,17 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
 
     }
 
+    function succesfulRandomToastMsg() {
+        const randomNum = Math.floor(Math.random() * toastMessagesForSavedData.length)
+        const toastFnFirstParamTheMsg = toastMessagesForSavedData[randomNum]
+        return toastFnFirstParamTheMsg
+    }
+
     function handleFormSubmit(e) {
         e.preventDefault();
+
+        let isValid = true;
+
         setNameErrMsg("")
         setAmountErrMsg("")
         setTypeErrMsg("")
@@ -82,22 +101,31 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
 
         if (name.trim() === "") {
             setNameErrMsg("Don't forget to give a name")
+            isValid = false;
         }
 
         if (parseInt(amount) === 0 || amount === "") {
             setAmountErrMsg("Don't forget to specify the amount")
+            isValid = false;
+        }
+
+        if (amount.includes("-") || Number(amount) < 0) {
+            setAmountErrMsg("The amount can't be smaller than zero")
+            isValid = false
         }
 
         if (amount.includes(",") || amount.includes(".") || amount.includes("e")) {
             setAmountErrMsg("The amount has to be an integer")
+            isValid = false;
         }
 
         if (selectedType === "") {
             setTypeErrMsg("Don't forget to select a type")
+            isValid = false;
         }
 
 
-        if (name.trim() && parseInt(amount) > 0 && !amount.includes(",") && !amount.includes(".") && !amount.includes("e") && amount !== "" && selectedType) {
+        if (isValid) {
             createPassDocPost()
         }
 
@@ -107,6 +135,7 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
 
     return (
         <section className="pass-documenting-container">
+            <h2 className="currently-selected-event">{selectedEvent?.eventName}</h2>
             <form onSubmit={handleFormSubmit}>
                 <label htmlFor="name">Group, company or person name:</label>
                 <input
@@ -117,11 +146,11 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
                     onChange={(e) => setName(e.target.value)}
                 /><br />
                 {nameErrMsg && <div className="error-message">{nameErrMsg}</div>}
-                <fieldset>
-                    <legend>Type:</legend>
+                <fieldset className="type-fieldset">
+                    <legend className="type-legend">Type:</legend>
                     {passTypes ? (
                         passTypes.map((type, i) => (
-                            <div key={i} className="radio-input">
+                            <label key={i} className="radio-input">
                                 <input
                                     type="radio"
                                     name="type"
@@ -130,8 +159,8 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
                                     checked={selectedType === type.abbr}
                                     onChange={(e) => setSelectedType(e.target.value)}
                                 />
-                                <label htmlFor={type.abbr}>{type.name}</label>
-                            </div>
+                                {type.name}
+                            </label>
                         ))
 
                     ) : (<Loading />)}
@@ -158,6 +187,7 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
                 {postErrMsg && <div className="error-message">{postErrMsg}</div>}
                 <button type="submit" id="pass-document-btn">Record</button>
             </form>
+            <Toaster />
         </section>
     )
 }

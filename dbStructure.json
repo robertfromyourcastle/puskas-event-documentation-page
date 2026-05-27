@@ -49,6 +49,7 @@
                 }
             },
             "parking": {
+                "latestTemporaryPassNumber": 0,
                 "$pushKey": {
                     "company": "VALTON",
                     "amount": 20,
@@ -74,22 +75,61 @@
         }
     },
     "wristbandTypes": {
-        "GA": "General Standing",
-        "FLOOR": "Floor",
-        "BUILDING": "Builder/buldozer",
-        "SHOWDAY": "Showday working"
+        "type1": {
+            "abbr": "GA",
+            "name": "GA Standing"
+        },
+        "type2": {
+            "abbr": "FLOOR",
+            "name": "Floor"
+        },
+        "type3": {
+            "abbr": "BUILDING",
+            "name": "Build-up day"
+        },
+        "type4": {
+            "abbr": "SHOWDAY",
+            "name": "Showday working"
+        }
     },
     "parkingPassTypes": {
-        "west": "Házban - NYUGATI",
-        "sport": "Istvánmezei Sportpálya (kutyafej)",
-        "smallStadium": "Istvánmezei Kisstadion"
+        "type1": {
+            "abbr": "P0A",
+            "name": "Inside House West - Gate XIV. P0A"
+        },
+        "type2": {
+            "abbr": "P2B",
+            "name": "Istvánmezei Sportpálya (kutyafej) - Gate XV. P2B"
+        },
+        "type3": {
+            "abbr": "P2A",
+            "name": "Istvánmezei Kisstadion előtt - Gate XV. P2A"
+        }
     },
     "cateringPassTypes": {
-        "breakfast": "Breakfast",
-        "breakfastV": "Vegan breakfast",
-        "lunch": "Lunch",
-        "lunchV": "Vegan lunch",
-        "dinner": "Dinner",
-        "dinnerV": "Vegan dinner"
+        "type1": {
+            "abbr": "breakfast",
+            "name": "Breakfast"
+        },
+        "type2": {
+            "abbr": "veganBreakfast",
+            "name": "Vegan breakfast"
+        },
+        "type3": {
+            "abbr": "lunch",
+            "name": "Lunch"
+        },
+        "type4": {
+            "abbr": "veganLunch",
+            "name": "Vegan lunch"
+        },
+        "type5": {
+            "abbr": "dinner",
+            "name": "Dinner"
+        },
+        "type6": {
+            "abbr": "veganDinner",
+            "name": "Vegan dinner"
+        }
     }
 }
