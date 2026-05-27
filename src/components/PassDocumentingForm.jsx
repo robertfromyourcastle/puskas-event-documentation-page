@@ -23,6 +23,7 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
     const [nameErrMsg, setNameErrMsg] = useState("")
     const [amountErrMsg, setAmountErrMsg] = useState("")
     const [typeErrMsg, setTypeErrMsg] = useState("")
+    const [selectEventErrMsg, setSelectEventErrMsg] = useState("")
 
 
     useEffect(() => {
@@ -98,6 +99,12 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
         setAmountErrMsg("")
         setTypeErrMsg("")
         setPostErrMsg("")
+        setSelectEventErrMsg("")
+
+        if (selectedEvent === null) {
+            setSelectEventErrMsg("Select an event from the event selector!")
+            isValid = false
+        }
 
         if (name.trim() === "") {
             setNameErrMsg("Don't forget to give a name")
@@ -125,7 +132,7 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
         }
 
 
-        if (isValid) {
+        if (isValid && selectedEvent !== null) {
             createPassDocPost()
         }
 
@@ -185,6 +192,7 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
                     onChange={(e) => setPlusInfo(e.target.value)}
                 /><br />
                 {postErrMsg && <div className="error-message">{postErrMsg}</div>}
+                {selectEventErrMsg && <div className="error-message">{selectEventErrMsg}</div>}
                 <button type="submit" id="pass-document-btn">Record</button>
             </form>
             <Toaster />

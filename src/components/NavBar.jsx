@@ -25,6 +25,7 @@ function NavBar({ eventsList, selectedEvent, onSelect }) {
                         <div className="event-selector-container">
                             <div className="event-selector-header">Event Selector</div>
                             <select name="eventSelector" id="eventSelector" value={selectedEvent?.eventName} onChange={onSelectChange}>
+                                <option value="">-- Select an event --</option>
                                 {eventsList.map((event) => <option key={event.id} className="event-selector-option" value={event.eventName}>{event.eventName}</option>)}
                             </select>
                         </div>

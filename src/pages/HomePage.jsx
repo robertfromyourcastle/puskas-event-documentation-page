@@ -1,8 +1,12 @@
-import React from 'react'
+import { useOutletContext } from 'react-router-dom'
 
 function HomePage() {
+    const { selectedEvent } = useOutletContext()
     return (
-        <div>Home</div>
+        <div className='landing-post-container'>
+            <h2 className='currently-selected-event'>{selectedEvent?.eventName}</h2>
+
+        </div>
     )
 }
 
