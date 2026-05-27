@@ -1,0 +1,444 @@
+{
+  "events": {
+    "-SeedKey001aaaaaaaa": {
+      "eventName": "Metallica M72 World Tour",
+      "startDate": "2026-06-06",
+      "endDate": "2026-06-14",
+      "calendar": {
+        "2026-06-06": {
+          "eventName": "Metallica M72 World Tour",
+          "typeOfDay": "STEEL 1",
+          "schedule": {
+            "-SchedA001": { "time": "07:00", "happening": "Crew arrival & accreditation" },
+            "-SchedA002": { "time": "08:30", "happening": "Stage structure build begins" },
+            "-SchedA003": { "time": "12:00", "happening": "Lunch break" },
+            "-SchedA004": { "time": "13:00", "happening": "Rigging team on site" },
+            "-SchedA005": { "time": "18:00", "happening": "End of day safety check" }
+          }
+        },
+        "2026-06-07": {
+          "eventName": "Metallica M72 World Tour",
+          "typeOfDay": "STEEL 2",
+          "schedule": {
+            "-SchedB001": { "time": "07:00", "happening": "Crew call" },
+            "-SchedB002": { "time": "09:00", "happening": "LED wall installation" },
+            "-SchedB003": { "time": "12:00", "happening": "Lunch break" },
+            "-SchedB004": { "time": "14:00", "happening": "PA system ground stack" },
+            "-SchedB005": { "time": "19:00", "happening": "Site lockdown" }
+          }
+        },
+        "2026-06-08": {
+          "eventName": "Metallica M72 World Tour",
+          "typeOfDay": "STEEL 3",
+          "schedule": {
+            "-SchedC001": { "time": "07:00", "happening": "Crew call" },
+            "-SchedC002": { "time": "10:00", "happening": "Pyro rig installation" },
+            "-SchedC003": { "time": "12:00", "happening": "Lunch break" },
+            "-SchedC004": { "time": "15:00", "happening": "Lighting plot focus session" },
+            "-SchedC005": { "time": "20:00", "happening": "Site lockdown" }
+          }
+        },
+        "2026-06-09": {
+          "eventName": "Metallica M72 World Tour",
+          "typeOfDay": "PRODUCTION DAY",
+          "schedule": {
+            "-SchedD001": { "time": "08:00", "happening": "Crew call" },
+            "-SchedD002": { "time": "10:00", "happening": "Full production rehearsal" },
+            "-SchedD003": { "time": "12:30", "happening": "Lunch break" },
+            "-SchedD004": { "time": "14:00", "happening": "Sound system tuning" },
+            "-SchedD005": { "time": "18:00", "happening": "Video playback test" },
+            "-SchedD006": { "time": "21:00", "happening": "Full stage run-through" }
+          }
+        },
+        "2026-06-10": {
+          "eventName": "Metallica M72 World Tour",
+          "typeOfDay": "SHOW DAY 1",
+          "schedule": {
+            "-SchedE001": { "time": "09:00", "happening": "Crew call & morning briefing" },
+            "-SchedE002": { "time": "11:00", "happening": "Doors open – Production area" },
+            "-SchedE003": { "time": "13:00", "happening": "Lunch break (rolling)" },
+            "-SchedE004": { "time": "15:00", "happening": "Audience doors open" },
+            "-SchedE005": { "time": "17:30", "happening": "Support act 1 – Ice Nine Kills" },
+            "-SchedE006": { "time": "19:00", "happening": "Support act 2 – Pantera" },
+            "-SchedE007": { "time": "20:30", "happening": "Metallica headline set" },
+            "-SchedE008": { "time": "23:00", "happening": "Show end / Load-out begins" }
+          }
+        },
+        "2026-06-14": {
+          "eventName": "Metallica M72 World Tour",
+          "typeOfDay": "LOAD OUT",
+          "schedule": {
+            "-SchedF001": { "time": "06:00", "happening": "Truck convoy arrives" },
+            "-SchedF002": { "time": "07:00", "happening": "Load-out crew call" },
+            "-SchedF003": { "time": "12:00", "happening": "Lunch break" },
+            "-SchedF004": { "time": "18:00", "happening": "Final truck departure" },
+            "-SchedF005": { "time": "20:00", "happening": "Site handback to venue" }
+          }
+        }
+      },
+      "wristbands": {
+        "-WristA001": {
+          "company": "Stageco",
+          "amount": 45,
+          "type": "BUILDING",
+          "createdAt": "2026-06-05",
+          "additionalInfo": "Stage structure crew – all build days"
+        },
+        "-WristA002": {
+          "company": "Clair Global",
+          "amount": 22,
+          "type": "BUILDING",
+          "createdAt": "2026-06-05",
+          "additionalInfo": "PA system crew"
+        },
+        "-WristA003": {
+          "company": "Neg Earth Lights",
+          "amount": 18,
+          "type": "BUILDING",
+          "createdAt": "2026-06-07",
+          "additionalInfo": "Lighting rig crew"
+        },
+        "-WristA004": {
+          "company": "Metallica Production",
+          "amount": 30,
+          "type": "SHOWDAY",
+          "createdAt": "2026-06-09",
+          "additionalInfo": "Artist & tour management"
+        },
+        "-WristA005": {
+          "company": "Live Nation Hungary",
+          "amount": 15,
+          "type": "SHOWDAY",
+          "createdAt": "2026-06-09",
+          "additionalInfo": "Local promoter staff"
+        },
+        "-WristA006": {
+          "company": "Ice Nine Kills",
+          "amount": 12,
+          "type": "SHOWDAY",
+          "createdAt": "2026-06-10",
+          "additionalInfo": "Support act 1 – band & crew"
+        },
+        "-WristA007": {
+          "company": "Pantera",
+          "amount": 14,
+          "type": "SHOWDAY",
+          "createdAt": "2026-06-10",
+          "additionalInfo": "Support act 2 – band & crew"
+        },
+        "-WristA008": {
+          "company": "GA Security Ltd",
+          "amount": 60,
+          "type": "GA",
+          "createdAt": "2026-06-10",
+          "additionalInfo": "General admission crowd management"
+        }
+      },
+      "catering": {
+        "-CatA001": {
+          "company": "Stageco",
+          "amount": 45,
+          "type": "lunch",
+          "createdAt": "2026-06-06",
+          "additionalInfo": "Steel crew – build days only"
+        },
+        "-CatA002": {
+          "company": "Stageco",
+          "amount": 45,
+          "type": "dinner",
+          "createdAt": "2026-06-06",
+          "additionalInfo": "Steel crew – build days only"
+        },
+        "-CatA003": {
+          "company": "Metallica Production",
+          "amount": 30,
+          "type": "breakfast",
+          "createdAt": "2026-06-08",
+          "additionalInfo": "Artist catering – all days"
+        },
+        "-CatA004": {
+          "company": "Metallica Production",
+          "amount": 30,
+          "type": "lunch",
+          "createdAt": "2026-06-08",
+          "additionalInfo": "Artist catering – all days"
+        },
+        "-CatA005": {
+          "company": "Metallica Production",
+          "amount": 30,
+          "type": "dinner",
+          "createdAt": "2026-06-08",
+          "additionalInfo": "Artist catering – all days"
+        },
+        "-CatA006": {
+          "company": "Pantera",
+          "amount": 14,
+          "type": "veganLunch",
+          "createdAt": "2026-06-10",
+          "additionalInfo": "Support band – show days"
+        },
+        "-CatA007": {
+          "company": "Live Nation Hungary",
+          "amount": 15,
+          "type": "lunch",
+          "createdAt": "2026-06-09",
+          "additionalInfo": "Local staff – show days"
+        }
+      },
+      "parking": {
+        "latestTemporaryPassNumber": 7,
+        "-ParkA001": {
+          "company": "Stageco",
+          "amount": 8,
+          "type": "P0A",
+          "createdAt": "2026-06-05",
+          "additionalInfo": "Heavy vehicle access – West gate"
+        },
+        "-ParkA002": {
+          "company": "Clair Global",
+          "amount": 4,
+          "type": "P0A",
+          "createdAt": "2026-06-05",
+          "additionalInfo": "Audio trucks"
+        },
+        "-ParkA003": {
+          "company": "Metallica Production",
+          "amount": 6,
+          "type": "P2B",
+          "createdAt": "2026-06-08",
+          "additionalInfo": "Tour buses – artist compound"
+        },
+        "-ParkA004": {
+          "company": "Live Nation Hungary",
+          "amount": 5,
+          "type": "P2A",
+          "createdAt": "2026-06-09",
+          "additionalInfo": "Promoter cars"
+        },
+        "-ParkA005": {
+          "company": "Neg Earth Lights",
+          "amount": 3,
+          "type": "P2B",
+          "createdAt": "2026-06-07",
+          "additionalInfo": "Lighting crew vans"
+        }
+      }
+    },
+    "-SeedKey002bbbbbbbb": {
+      "eventName": "Budapest Summer Fest 2026",
+      "startDate": "2026-07-18",
+      "endDate": "2026-07-22",
+      "calendar": {
+        "2026-07-18": {
+          "eventName": "Budapest Summer Fest 2026",
+          "typeOfDay": "BUILD DAY 1",
+          "schedule": {
+            "-SchedG001": { "time": "06:00", "happening": "Site access opens" },
+            "-SchedG002": { "time": "07:00", "happening": "Main stage build crew call" },
+            "-SchedG003": { "time": "12:00", "happening": "Lunch break" },
+            "-SchedG004": { "time": "18:00", "happening": "Day 1 wrap" }
+          }
+        },
+        "2026-07-19": {
+          "eventName": "Budapest Summer Fest 2026",
+          "typeOfDay": "BUILD DAY 2",
+          "schedule": {
+            "-SchedH001": { "time": "07:00", "happening": "Crew call" },
+            "-SchedH002": { "time": "09:00", "happening": "Second stage assembly" },
+            "-SchedH003": { "time": "12:00", "happening": "Lunch break" },
+            "-SchedH004": { "time": "16:00", "happening": "Festival infrastructure walkthrough" },
+            "-SchedH005": { "time": "20:00", "happening": "Day 2 wrap" }
+          }
+        },
+        "2026-07-20": {
+          "eventName": "Budapest Summer Fest 2026",
+          "typeOfDay": "SHOW DAY 1",
+          "schedule": {
+            "-SchedI001": { "time": "10:00", "happening": "Staff morning briefing" },
+            "-SchedI002": { "time": "12:00", "happening": "Audience gates open" },
+            "-SchedI003": { "time": "14:00", "happening": "First act – Tyla" },
+            "-SchedI004": { "time": "16:30", "happening": "Second act – Jungle" },
+            "-SchedI005": { "time": "19:00", "happening": "Third act – Disclosure" },
+            "-SchedI006": { "time": "21:30", "happening": "Headliner – Calvin Harris" },
+            "-SchedI007": { "time": "23:30", "happening": "Curfew / gates close" }
+          }
+        },
+        "2026-07-21": {
+          "eventName": "Budapest Summer Fest 2026",
+          "typeOfDay": "SHOW DAY 2",
+          "schedule": {
+            "-SchedJ001": { "time": "10:00", "happening": "Staff morning briefing" },
+            "-SchedJ002": { "time": "12:00", "happening": "Audience gates open" },
+            "-SchedJ003": { "time": "14:30", "happening": "First act – Benson Boone" },
+            "-SchedJ004": { "time": "17:00", "happening": "Second act – Charli XCX" },
+            "-SchedJ005": { "time": "20:00", "happening": "Headliner – The Weeknd" },
+            "-SchedJ006": { "time": "23:00", "happening": "Curfew / gates close" }
+          }
+        },
+        "2026-07-22": {
+          "eventName": "Budapest Summer Fest 2026",
+          "typeOfDay": "LOAD OUT",
+          "schedule": {
+            "-SchedK001": { "time": "07:00", "happening": "Load-out crew call" },
+            "-SchedK002": { "time": "12:00", "happening": "Lunch break" },
+            "-SchedK003": { "time": "17:00", "happening": "Site clear & handback" }
+          }
+        }
+      },
+      "wristbands": {
+        "-WristB001": {
+          "company": "All Access Production",
+          "amount": 35,
+          "type": "BUILDING",
+          "createdAt": "2026-07-17",
+          "additionalInfo": "General build crew"
+        },
+        "-WristB002": {
+          "company": "The Weeknd Camp",
+          "amount": 20,
+          "type": "SHOWDAY",
+          "createdAt": "2026-07-20",
+          "additionalInfo": "Headliner entourage – Day 2"
+        },
+        "-WristB003": {
+          "company": "Calvin Harris",
+          "amount": 8,
+          "type": "SHOWDAY",
+          "createdAt": "2026-07-19",
+          "additionalInfo": "DJ & crew – Day 1"
+        },
+        "-WristB004": {
+          "company": "Charli XCX",
+          "amount": 11,
+          "type": "SHOWDAY",
+          "createdAt": "2026-07-20",
+          "additionalInfo": "Artist & backing band"
+        },
+        "-WristB005": {
+          "company": "Festival Security Kft.",
+          "amount": 80,
+          "type": "GA",
+          "createdAt": "2026-07-19",
+          "additionalInfo": "General security – both show days"
+        },
+        "-WristB006": {
+          "company": "Budapest Summer Fest",
+          "amount": 25,
+          "type": "FLOOR",
+          "createdAt": "2026-07-19",
+          "additionalInfo": "Floor access – production & photo pit"
+        }
+      },
+      "catering": {
+        "-CatB001": {
+          "company": "All Access Production",
+          "amount": 35,
+          "type": "lunch",
+          "createdAt": "2026-07-18",
+          "additionalInfo": "Build crew – build days"
+        },
+        "-CatB002": {
+          "company": "The Weeknd Camp",
+          "amount": 20,
+          "type": "veganDinner",
+          "createdAt": "2026-07-20",
+          "additionalInfo": "Artist rider requirement"
+        },
+        "-CatB003": {
+          "company": "Calvin Harris",
+          "amount": 8,
+          "type": "dinner",
+          "createdAt": "2026-07-19",
+          "additionalInfo": "Dinner on show day"
+        },
+        "-CatB004": {
+          "company": "Budapest Summer Fest",
+          "amount": 30,
+          "type": "breakfast",
+          "createdAt": "2026-07-19",
+          "additionalInfo": "Core staff – all days"
+        },
+        "-CatB005": {
+          "company": "Budapest Summer Fest",
+          "amount": 30,
+          "type": "lunch",
+          "createdAt": "2026-07-19",
+          "additionalInfo": "Core staff – all days"
+        },
+        "-CatB006": {
+          "company": "Charli XCX",
+          "amount": 11,
+          "type": "veganLunch",
+          "createdAt": "2026-07-20",
+          "additionalInfo": "Vegan rider – artist request"
+        }
+      },
+      "parking": {
+        "latestTemporaryPassNumber": 4,
+        "-ParkB001": {
+          "company": "All Access Production",
+          "amount": 6,
+          "type": "P0A",
+          "createdAt": "2026-07-17",
+          "additionalInfo": "Production trucks – West entry"
+        },
+        "-ParkB002": {
+          "company": "The Weeknd Camp",
+          "amount": 3,
+          "type": "P2B",
+          "createdAt": "2026-07-20",
+          "additionalInfo": "Artist compound"
+        },
+        "-ParkB003": {
+          "company": "Budapest Summer Fest",
+          "amount": 10,
+          "type": "P2A",
+          "createdAt": "2026-07-18",
+          "additionalInfo": "Promoter & management cars"
+        },
+        "-ParkB004": {
+          "company": "Calvin Harris",
+          "amount": 2,
+          "type": "P2B",
+          "createdAt": "2026-07-19",
+          "additionalInfo": "DJ entourage vehicles"
+        }
+      }
+    }
+  },
+  "deliveryPasses": {
+    "Metallica M72 World Tour": {
+      "dateRanges": {
+        "beforeFirstShow": "2026.06.06.- 09. 14:00-ig",
+        "betweenTwoShows": "2026.06.10-12. 14:00-ig",
+        "afterSecondShow": "2026.06.13-14."
+      }
+    },
+    "Budapest Summer Fest 2026": {
+      "dateRanges": {
+        "beforeFirstShow": "2026.07.18.- 19. 14:00-ig",
+        "betweenTwoShows": "2026.07.20-21. 14:00-ig",
+        "afterSecondShow": "2026.07.21-22."
+      }
+    }
+  },
+  "wristbandTypes": {
+    "type1": { "abbr": "GA", "name": "GA Standing" },
+    "type2": { "abbr": "FLOOR", "name": "Floor" },
+    "type3": { "abbr": "BUILDING", "name": "Build-up day" },
+    "type4": { "abbr": "SHOWDAY", "name": "Showday working" }
+  },
+  "parkingPassTypes": {
+    "type1": { "abbr": "P0A", "name": "Inside House West - Gate XIV. P0A" },
+    "type2": { "abbr": "P2B", "name": "Istvánmezei Sportpálya (kutyafej) - Gate XV. P2B" },
+    "type3": { "abbr": "P2A", "name": "Istvánmezei Kisstadion előtt - Gate XV. P2A" }
+  },
+  "cateringPassTypes": {
+    "type1": { "abbr": "breakfast", "name": "Breakfast" },
+    "type2": { "abbr": "veganBreakfast", "name": "Vegan breakfast" },
+    "type3": { "abbr": "lunch", "name": "Lunch" },
+    "type4": { "abbr": "veganLunch", "name": "Vegan lunch" },
+    "type5": { "abbr": "dinner", "name": "Dinner" },
+    "type6": { "abbr": "veganDinner", "name": "Vegan dinner" }
+  }
+}

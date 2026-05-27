@@ -1,0 +1,139 @@
+.landing-post-container {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 20px;
+    width: min(100% - 32px, 860px);
+    min-height: auto;
+    margin: clamp(36px, 7vh, 72px) auto;
+    padding: clamp(28px, 4vw, 44px);
+    border: 1px solid #2f2f2f;
+    border-left: 4px solid #e21836;
+    border-radius: 8px;
+    background: #1a1a1a;
+    color: #ffffff;
+    font-family: "LiveNation", Arial, sans-serif;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    box-sizing: border-box;
+}
+
+.landing-post-container::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 50% 10%, rgba(226, 24, 54, 0.14), transparent 32%),
+        #121212;
+}
+
+.landing-post-logo {
+    display: block;
+    width: min(100%, 560px);
+    max-height: 150px;
+    margin: 0;
+    padding: 34px 48px;
+    border-radius: 8px;
+    background: #ffffff;
+    object-fit: contain;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
+    box-sizing: border-box;
+}
+
+.currently-selected-event {
+    width: 100%;
+    margin: 0;
+    padding: 28px 28px 24px;
+    border: 1px solid #2f2f2f;
+    border-top: 4px solid #e21836;
+    border-radius: 8px;
+    background: #171717;
+    color: #e21836;
+    font-size: clamp(28px, 5vw, 42px);
+    line-height: 1.05;
+    font-weight: 800;
+    box-sizing: border-box;
+}
+
+.tickets {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-sizing: border-box;
+}
+
+.landing-post-container ul {
+    display: grid;
+    gap: 10px;
+    width: min(100%, 200px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    list-style: none;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+.landing-post-container li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid #353535;
+    border-radius: 5px;
+    background: #131313;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.landing-post-container li span {
+    color: #e21836;
+    font-size: 22px;
+    line-height: 1;
+    font-weight: 800;
+}
+
+@media (max-width: 560px) {
+    .landing-post-container {
+        width: calc(100% - 24px);
+        min-height: auto;
+        margin-block: 24px;
+        gap: 18px;
+        padding: 24px 18px;
+    }
+
+    .landing-post-logo {
+        width: min(100%, 360px);
+        padding: 24px 28px;
+    }
+
+    .currently-selected-event {
+        padding-right: 20px;
+        padding-left: 20px;
+    }
+
+    .landing-post-container li {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 64px;
+        text-align: center;
+    }
+}

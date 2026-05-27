@@ -1,0 +1,124 @@
+{
+  "cateringPassTypes": {
+    "type1": {
+      "abbr": "breakfast",
+      "name": "Breakfast"
+    },
+    "type2": {
+      "abbr": "veganBreakfast",
+      "name": "Vegan breakfast"
+    },
+    "type3": {
+      "abbr": "lunch",
+      "name": "Lunch"
+    },
+    "type4": {
+      "abbr": "veganLunch",
+      "name": "Vegan lunch"
+    },
+    "type5": {
+      "abbr": "dinner",
+      "name": "Dinner"
+    },
+    "type6": {
+      "abbr": "veganDinner",
+      "name": "Vegan dinner"
+    }
+  },
+  "deliveryPasses": {
+    "Metallica": {
+      "dateRanges": {
+        "afterSecondShow": "2026.06. 14-15.",
+        "beforeFirstShow": "2026.06.06.- 11. 14:00-ig",
+        "betweenTwoShows": "2026.06.12-13. 14:00-ig"
+      }
+    },
+    "NextBig": {
+      "dateRanges": {
+        "afterSecondShow": "2026.06. 14-15.",
+        "beforeFirstShow": "2026.06.06.- 11. 14:00-ig",
+        "betweenTwoShows": "2026.06.12-13. 14:00-ig"
+      }
+    }
+  },
+  "events": {
+    "-OteGq-Nm9EzphbFDpv_": {
+      "calendar": {
+        "2026-06-06": {
+          "eventName": "Metallica",
+          "typeOfDay": "Type of day"
+        },
+        "2026-06-07": {
+          "eventName": "Metallica",
+          "typeOfDay": "Type of day"
+        },
+        "2026-06-08": {
+          "eventName": "Metallica",
+          "typeOfDay": "STEEL 1"
+        },
+        "2026-06-09": {
+          "eventName": "Metallica",
+          "typeOfDay": "Type of day"
+        },
+        "2026-06-10": {
+          "eventName": "Metallica",
+          "typeOfDay": "Type of day"
+        },
+        "2026-06-11": {
+          "eventName": "Metallica",
+          "typeOfDay": "Type of day"
+        },
+        "2026-06-12": {
+          "eventName": "Metallica",
+          "typeOfDay": "Type of day"
+        },
+        "2026-06-13": {
+          "eventName": "Metallica",
+          "typeOfDay": "Type of day"
+        },
+        "2026-06-14": {
+          "eventName": "Metallica",
+          "typeOfDay": "Type of day"
+        }
+      },
+      "endDate": "2026-06-14",
+      "eventName": "Metallica",
+      "parking": {
+        "latestTemporaryPassNumber": 0
+      },
+      "startDate": "2026-06-06"
+    }
+  },
+  "parkingPassTypes": {
+    "type1": {
+      "abbr": "P0A",
+      "name": "Inside House West - Gate XIV. P0A"
+    },
+    "type2": {
+      "abbr": "P2B",
+      "name": "Istvánmezei Sportpálya (kutyafej) - Gate XV. P2B"
+    },
+    "type3": {
+      "abbr": "P2A",
+      "name": "Istvánmezei Kisstadion előtt - Gate XV. P2A"
+    }
+  },
+  "wristbandTypes": {
+    "type1": {
+      "abbr": "GA",
+      "name": "GA Standing"
+    },
+    "type2": {
+      "abbr": "FLOOR",
+      "name": "Floor"
+    },
+    "type3": {
+      "abbr": "BUILDING",
+      "name": "Build-up day"
+    },
+    "type4": {
+      "abbr": "SHOWDAY",
+      "name": "Showday working"
+    }
+  }
+}

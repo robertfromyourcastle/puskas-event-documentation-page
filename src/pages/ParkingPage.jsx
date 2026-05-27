@@ -30,7 +30,7 @@ function ParkingPage() {
         async function getDateRanges() {
             try {
                 const userToken = await user.getIdToken()
-                const response = await fetch(`${BASE_URL}delivery-passes/${selectedEvent?.eventName}/dateRanges.json?auth=${userToken}`)
+                const response = await fetch(`${BASE_URL}deliveryPasses/${selectedEvent?.eventName}/dateRanges.json?auth=${userToken}`)
 
                 if (response.ok) {
                     const data = await response.json()
