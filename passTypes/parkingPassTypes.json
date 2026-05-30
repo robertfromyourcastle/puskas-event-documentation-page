@@ -1,14 +1,17 @@
 {
     "type1": {
         "abbr": "P0A",
-        "name": "Inside House West - Gate XIV. P0A"
+        "name": "Házban nyugati - Gate XIV. P0A",
+        "cap": 70
     },
     "type2": {
         "abbr": "P2B",
-        "name": "Istvánmezei Sportpálya (kutyafej) - Gate XV. P2B"
+        "name": "Istvánmezei Sportpálya (kutyafej) - Gate XV. P2B",
+        "cap": 80
     },
     "type3": {
         "abbr": "P2A",
-        "name": "Istvánmezei Kisstadion előtt - Gate XV. P2A"
+        "name": "Istvánmezei Kisstadion előtt - Gate XV. P2A",
+        "cap": 60
     }
 }
