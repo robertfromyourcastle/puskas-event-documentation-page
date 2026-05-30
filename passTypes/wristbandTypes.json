@@ -1,18 +1,30 @@
 {
-    "type1": {
-        "abbr": "GA",
-        "name": "GA Standing"
-    },
-    "type2": {
-        "abbr": "FLOOR",
-        "name": "Floor"
-    },
-    "type3": {
-        "abbr": "BUILDING",
-        "name": "Build-up day"
-    },
-    "type4": {
-        "abbr": "SHOWDAY",
-        "name": "Showday working"
+    "Metalica": {
+        "type1": {
+            "abbr": "FLOORY",
+            "name": "Floor - Neon Yellow",
+            "date": "2026-06-11"
+        },
+        "type2": {
+            "abbr": "FLOORB",
+            "name": "Floor - Black",
+            "date": "2026-06-13"
+        },
+        "type3": {
+            "abbr": "BUILDING",
+            "name": "Build-up day - Red"
+        },
+        "type4": {
+            "abbr": "SHOWDAYB",
+            "name": "Showday working - Neon Blue",
+            "date": "2026-06-11",
+            "cap": 120
+        },
+        "type5": {
+            "abbr": "SHOWDAYL",
+            "name": "Showday working - Lavender",
+            "date": "2026-06-13",
+            "cap": 120
+        }
     }
 }
