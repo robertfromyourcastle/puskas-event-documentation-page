@@ -1,6 +1,7 @@
 import { Document, Image, Page, StyleSheet, Svg, Text, View } from "@react-pdf/renderer"
 import carIcon from '../../assets/delivery-pass-template/the-car.png'
 import puskasLogo from '../../assets/delivery-pass-template/puskas-logo-red.png'
+import speedLimitSign from '../../assets/delivery-pass-template/10kmh-speed-limit-sign.png'
 
 const PAGE_WIDTH = 841.89
 const PAGE_HEIGHT = 595.28
@@ -45,6 +46,10 @@ function DeliveryPassTemplate({ passNumber, dateRange, eventName }) {
             <Text style={styles.footerText}>
                 Csak beszállításhoz. / Only for delivery.
             </Text>
+
+            <View style={styles.speedLimitMask}>
+                <Image src={speedLimitSign} style={styles.speedLimit} />
+            </View>
 
             <Text style={styles.passNumber}>{passNumber}</Text>
         </Page>
@@ -221,6 +226,22 @@ const styles = StyleSheet.create({
         color: "#2a2a2a",
         textAlign: "right",
     },
+    speedLimitMask: {
+        position: "absolute",
+        right: PAGE_WIDTH * 0.04,
+        top: PAGE_HEIGHT * 0.76,
+        width: 165,
+        height: 42,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "#FFFFFF",
+    },
+    speedLimit: {
+        position: "absolute",
+        width: PAGE_WIDTH * 0.12,
+        height: PAGE_HEIGHT * 0.36,
+        objectFit: "contain",
+    }
 })
 
 export default DeliveryPassTemplate
