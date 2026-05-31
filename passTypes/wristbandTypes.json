@@ -1,29 +1,34 @@
 {
     "Metalica": {
         "type1": {
-            "abbr": "FLOORY",
+            "abbr": "FLOOR",
             "name": "Floor - Neon Yellow",
-            "date": "2026-06-11"
+            "date": "2026-06-11",
+            "color": "#CFFF04"
         },
         "type2": {
-            "abbr": "FLOORB",
+            "abbr": "FLOOR",
             "name": "Floor - Black",
-            "date": "2026-06-13"
+            "date": "2026-06-13",
+            "color": "#000000"
         },
         "type3": {
             "abbr": "BUILDING",
-            "name": "Build-up day - Red"
+            "name": "Build-up day - Red",
+            "color": "#e21836"
         },
         "type4": {
-            "abbr": "SHOWDAYB",
+            "abbr": "SHOWDAY",
             "name": "Showday working - Neon Blue",
             "date": "2026-06-11",
+            "color": "#04D9FF",
             "cap": 120
         },
         "type5": {
-            "abbr": "SHOWDAYL",
+            "abbr": "SHOWDAY",
             "name": "Showday working - Lavender",
             "date": "2026-06-13",
+            "color": "#8D5EB7",
             "cap": 120
         }
     }
