@@ -64,7 +64,7 @@ export function convertData(data) {
 
 export function dateToRenderWithAbbr(date) {
     const temporalObj = Temporal.PlainDate.from(date)
-    const dayOfWeek = daysHeader[temporalObj.dayOfWeek]
+    const dayOfWeek = daysHeader[temporalObj.dayOfWeek - 1]
     const month = monthNumToAbbrName(temporalObj.month)
     const dateToRender = `${dayOfWeek}, ${month} ${temporalObj.day}`
     return dateToRender
