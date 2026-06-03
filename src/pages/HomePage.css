@@ -18,6 +18,264 @@
     box-sizing: border-box;
 }
 
+.landing-post-container .tickets-ul {
+    display: grid;
+    gap: 18px;
+    width: min(100%, 560px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    list-style: none;
+    text-align: left;
+}
+
+.landing-post-container .tickets-ul,
+.landing-post-container .tickets-ul ul {
+    list-style: none;
+}
+
+.landing-post-container .tickets-ul > li {
+    position: relative;
+    display: block;
+    min-height: 28px;
+    padding: 0 0 0 34px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #f2f2f2;
+    font-size: 17px;
+    line-height: 1.4;
+    font-weight: 800;
+}
+
+.landing-post-container .tickets-ul > li::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 4px;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid #e7e7e7;
+    border-radius: 999px;
+    background: #121212;
+    box-sizing: border-box;
+}
+
+.landing-post-container .tickets-ul > li > ul {
+    display: grid;
+    gap: 10px;
+    margin: 10px 0 0;
+    padding: 0 0 0 38px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.landing-post-container .tickets-ul .types,
+.landing-post-container .tickets-ul .total {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #d8d8d8;
+    font-size: 14px;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+.landing-post-container .tickets-ul .types::before,
+.landing-post-container .tickets-ul .total::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: -29px;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid #d8d8d8;
+    border-radius: 999px;
+    background: #121212;
+    box-sizing: border-box;
+}
+
+.landing-post-container .tickets-ul .types::after,
+.landing-post-container .tickets-ul .total::after {
+    content: "\21B3";
+    position: absolute;
+    top: 0;
+    left: -16px;
+    color: #d8d8d8;
+    font-size: 16px;
+    line-height: 1.25;
+}
+
+.landing-post-container .tickets-ul .total {
+    margin-top: 2px;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.landing-post-container .tickets-ul .types span,
+.landing-post-container .tickets-ul .total span {
+    color: #e21836;
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 800;
+}
+
+@media (max-width: 560px) {
+    .landing-post-container .tickets-ul {
+        width: 100%;
+        gap: 16px;
+    }
+
+    .landing-post-container .tickets-ul > li {
+        padding-left: 28px;
+        font-size: 16px;
+    }
+
+    .landing-post-container .tickets-ul > li > ul {
+        padding-left: 30px;
+    }
+
+    .landing-post-container .tickets-ul .types,
+    .landing-post-container .tickets-ul .total {
+        gap: 6px;
+        font-size: 13px;
+    }
+}
+
+.tickets-ul {
+    display: grid;
+    gap: 12px;
+    width: min(100%, 620px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    list-style: none;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+.tickets-ul ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tickets-ul > li {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    overflow: hidden;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid #353535;
+    border-radius: 7px;
+    background: #151515;
+    color: #ffffff;
+    box-shadow: inset 4px 0 0 #e21836;
+}
+
+.tickets-ul > li > span,
+.tickets-ul > li > strong,
+.tickets-ul > li > b {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 10px;
+    background: #1d1d1d;
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.15;
+    font-weight: 800;
+    text-align: center;
+}
+
+.tickets-ul > li > ul {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+    padding: 10px;
+    background: #181818;
+}
+
+.tickets-ul > li > ul > li,
+.tickets-ul > li:not(:has(ul)) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid #353535;
+    border-radius: 5px;
+    background: #131313;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 800;
+    text-align: left;
+}
+
+.tickets-ul > li > ul > li:hover {
+    border-color: #4a4a4a;
+    background: #1f1f1f;
+}
+
+.tickets-ul > li > ul > li:last-child {
+    border-color: #4a4a4a;
+    background: #191919;
+}
+
+.tickets-ul em,
+.tickets-ul small {
+    color: #d4d4d4;
+    font-style: normal;
+    font-weight: 700;
+}
+
+.tickets-ul span:last-child,
+.tickets-ul strong:last-child,
+.tickets-ul b:last-child {
+    color: #e21836;
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 800;
+}
+
+@media (max-width: 560px) {
+    .tickets-ul {
+        width: 100%;
+    }
+
+    .tickets-ul > li {
+        grid-template-columns: 1fr;
+    }
+
+    .tickets-ul > li > span,
+    .tickets-ul > li > strong,
+    .tickets-ul > li > b {
+        justify-content: flex-start;
+        padding: 12px 14px;
+        text-align: left;
+    }
+
+    .tickets-ul > li > ul > li,
+    .tickets-ul > li:not(:has(ul)) {
+        min-height: 42px;
+    }
+}
+
 .landing-post-container::before {
     content: "";
     position: fixed;

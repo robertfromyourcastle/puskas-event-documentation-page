@@ -1,59 +1,169 @@
 import { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
+import { useAuth } from '../context/AuthProvider';
+import { convertTypesIntoArrayOfObj } from '../utils/globalVariables';
+import { BASE_URL } from '../utils/globalVariables';
 
 import CountingNumber from '../components/CountingNumber';
 import liveNationBlackLogo from '../../assets/logo/LN_Logo_Primary_Black.png';
 
+
+
 function HomePage() {
+    const { user } = useAuth()
     const { selectedEvent } = useOutletContext();
+
+    const [passTypes, setPassTypes] = useState({
+        parking: [],
+        catering: [],
+        wristbands: []
+    })
+
+
+    const [parkingSumPerTypes, setParkingSumPerTypes] = useState({});
+    const [wristbandSumPerTypes, setWristbandSumPerTypes] = useState({});
+    const [cateringSumPerTypes, setCateringSumPerTypes] = useState({});
 
     const [sumOfCateringTicketAmount, setSumOfCateringTicketAmount] = useState(0);
     const [sumOfParkingTicketAmount, setSumOfParkingTicketAmount] = useState(0);
     const [sumOfWristbandsAmount, setSumOfWristbandsAmount] = useState(0);
 
+    const initializeTypeSums = (typesArray) => {
+        return typesArray?.reduce((acc, type) => {
+            if (type?.abbr) {
+                acc[type.abbr] = 0;
+            }
+            return acc;
+        }, {});
+    };
+
+    useEffect(() => {
+        async function getTypes() {
+            try {
+                const userToken = await user.getIdToken()
+                // const eventName = encodeURIComponent(selectedEvent.eventName)
+
+                const [parkingRes, cateringRes, wristbandRes] = await Promise.all([
+                    fetch(`${BASE_URL}parkingPassTypes.json?auth=${userToken}`),
+                    fetch(`${BASE_URL}cateringPassTypes.json?auth=${userToken}`),
+                    fetch(`${BASE_URL}wristbandTypes/${selectedEvent?.id}.json?auth=${userToken}`)
+                ])
+
+                if (parkingRes.ok && cateringRes.ok && wristbandRes.ok) {
+                    const [parkingData, cateringData, wristbandData] = await Promise.all([
+                        parkingRes.json(),
+                        cateringRes.json(),
+                        wristbandRes.json()
+                    ])
+                    setPassTypes({
+                        parking: convertTypesIntoArrayOfObj(parkingData),
+                        catering: convertTypesIntoArrayOfObj(cateringData),
+                        wristbands: convertTypesIntoArrayOfObj(wristbandData)
+                    })
+                    console.log("Successfully fetched pass types")
+                } else {
+                    throw new Error("Could not fetch pass types")
+                }
+
+            } catch (error) {
+                console.error(error.message)
+            }
+        }
+        if (user && selectedEvent?.id) {
+            getTypes()
+        }
+    }, [user, selectedEvent])
+
+    useEffect(() => {
+        setParkingSumPerTypes(initializeTypeSums(passTypes.parking));
+    }, [passTypes.parking]);
+
+    useEffect(() => {
+        setWristbandSumPerTypes(initializeTypeSums(passTypes.wristbands));
+    }, [passTypes.wristbands]);
+
+    useEffect(() => {
+        setCateringSumPerTypes(initializeTypeSums(passTypes.catering));
+    }, [passTypes.catering]);
+
     useEffect(() => {
         if (selectedEvent) {
-            let cateringSum = 0;
-            let parkingSum = 0;
-            let wristbandSum = 0;
+            let cateringTotal = 0;
+            let parkingTotal = 0;
+            let wristbandTotal = 0;
+
+            const parkingSums = initializeTypeSums(passTypes.parking);
+            const wristbandSums = initializeTypeSums(passTypes.wristbands);
+            const cateringSums = initializeTypeSums(passTypes.catering)
 
             const cateringArray = Object.values(selectedEvent.catering || {});
             for (const record of cateringArray) {
-                if (record.amount) cateringSum += record.amount;
+                if (record.amount) {
+                    cateringTotal += record.amount;
+                    if (record.selectedType && cateringSums.hasOwnProperty(record.selectedType)) {
+                        cateringSums[record.selectedType] += record.amount;
+                    }
+                }
             }
 
             const parkingArray = Object.values(selectedEvent.parking || {});
             for (const record of parkingArray) {
-                if (record.amount) parkingSum += record.amount;
+                if (record.amount) {
+                    parkingTotal += record.amount;
+                    if (record.selectedType && parkingSums.hasOwnProperty(record.selectedType)) {
+                        parkingSums[record.selectedType] += record.amount;
+                    }
+                }
             }
 
             const wristbandsArray = Object.values(selectedEvent.wristbands || {});
             for (const record of wristbandsArray) {
-                if (record.amount) wristbandSum += record.amount;
+                if (record.amount) {
+                    wristbandTotal += record.amount;
+                    if (record.selectedType && wristbandSums.hasOwnProperty(record.selectedType)) {
+                        wristbandSums[record.selectedType] += record.amount;
+                    }
+                }
             }
 
-            setSumOfCateringTicketAmount(cateringSum);
-            setSumOfParkingTicketAmount(parkingSum);
-            setSumOfWristbandsAmount(wristbandSum);
+            setCateringSumPerTypes(cateringSums)
+            setParkingSumPerTypes(parkingSums);
+            setWristbandSumPerTypes(wristbandSums);
+
+            setSumOfCateringTicketAmount(cateringTotal);
+            setSumOfParkingTicketAmount(parkingTotal);
+            setSumOfWristbandsAmount(wristbandTotal);
         }
-    }, [selectedEvent]);
+    }, [selectedEvent, passTypes]);
 
     return (
         <div className='landing-post-container'>
             <img src={liveNationBlackLogo} alt="" className='landing-post-logo' />
-            {selectedEvent && (
+            {selectedEvent && user && (
                 <>
                     <h2 className='selected-event'>{selectedEvent?.eventName}</h2>
                     <h3 className='tickets'>Tickets:</h3>
-                    <ul>
-                        <li>
-                            Catering: <CountingNumber value={sumOfCateringTicketAmount} />
+                    <ul className='tickets-ul'>
+                        <li className='catering'>
+                            Catering:
+                            <ul>
+                                {passTypes.catering.map((type, i) => (<li key={i} className='types'>{type.abbr}: <CountingNumber value={cateringSumPerTypes[type.abbr]} />{type.cap != null ? ` / ${type.cap}` : null}</li>))}
+                                <li className='total'>Total: <CountingNumber value={sumOfCateringTicketAmount} /></li>
+                            </ul>
                         </li>
-                        <li>
-                            Parking: <CountingNumber value={sumOfParkingTicketAmount} />
+                        <li className='parking'>
+                            Parking:
+                            <ul>
+                                {passTypes.parking.map((type, i) => (<li key={i} className='types'>{type.abbr}: <CountingNumber value={parkingSumPerTypes[type.abbr]} />{type.cap != null ? ` / ${type.cap}` : null}</li>))}
+                                <li className='total'>Total: <CountingNumber value={sumOfParkingTicketAmount} /></li>
+                            </ul>
                         </li>
-                        <li>
-                            Wristbands: <CountingNumber value={sumOfWristbandsAmount} />
+                        <li className='wristbands'>
+                            Wristbands:
+                            <ul>
+                                {passTypes.wristbands.map((type, i) => (<li key={i} className='types'>{type.abbr}: <CountingNumber value={wristbandSumPerTypes[type.abbr]} />{type.cap != null ? ` / ${type.cap}` : null}</li>))}
+                                <li className='total'>Total: <CountingNumber value={sumOfWristbandsAmount} /></li>
+                            </ul>
                         </li>
                     </ul>
                 </>

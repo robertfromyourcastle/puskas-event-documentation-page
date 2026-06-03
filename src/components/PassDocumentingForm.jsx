@@ -27,24 +27,35 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
 
 
     useEffect(() => {
+        async function responseHandling(response) {
+            if (response.ok) {
+                const data = await response.json()
+                setPassTypes(convertTypesIntoArrayOfObj(data))
+                console.log("Pass types fetched")
+            } else {
+                throw new Error("Could not fetch types")
+            }
+        }
         async function getTypes() {
             try {
                 const userToken = await user.getIdToken()
-                const response = await fetch(`${BASE_URL}${getTypesEndpoint}.json?auth=${userToken}`)
-
-                if (response.ok) {
-                    const data = await response.json()
-                    setPassTypes(convertTypesIntoArrayOfObj(data))
+                if (getTypesEndpoint === "wristbandTypes") {
+                    const eventName = encodeURIComponent(selectedEvent.id)
+                    const response = await fetch(`${BASE_URL}${getTypesEndpoint}/${eventName}.json?auth=${userToken}`)
+                    responseHandling(response)
                 } else {
-                    throw new Error("Could not fetch types")
+                    const response = await fetch(`${BASE_URL}${getTypesEndpoint}.json?auth=${userToken}`)
+                    responseHandling(response)
                 }
 
             } catch (error) {
                 console.error(error.message)
             }
         }
-        getTypes()
-    }, [getTypesEndpoint, user])
+        if (selectedEvent?.id) {
+            getTypes()
+        }
+    }, [getTypesEndpoint, user, selectedEvent])
 
 
     async function createPassDocPost() {
