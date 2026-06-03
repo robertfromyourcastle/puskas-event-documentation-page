@@ -26,11 +26,12 @@ const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange,
 
     useEffect(() => {
         setTypeOfDayToRender(typeOfDay)
-    }, [typeOfDay])
+        setTypeOfDayInput(typeOfDay)
+    }, [typeOfDay, eventDay])
 
     useEffect(() => {
         setScheduleToRender(convertData(schedule))
-    }, [schedule])
+    }, [schedule, eventDay])
 
     useEffect(() => {
 
@@ -43,7 +44,7 @@ const Drawer = forwardRef(function Drawer({ eventDay, handleClose, onTypeChange,
             setNowHappening(now)
         }
 
-    }, [schedule, scheduleToRender])
+    }, [schedule, scheduleToRender, eventDay])
 
     function handleEditTypeOfDay(e) {
         e.stopPropagation()
