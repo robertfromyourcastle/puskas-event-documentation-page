@@ -20,6 +20,343 @@
 
 .landing-post-container .tickets-ul {
     display: grid;
+    gap: 46px;
+    width: min(100%, 900px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    list-style: none;
+    text-align: left;
+}
+
+.landing-post-container .tickets-ul,
+.landing-post-container .tickets-ul ul {
+    list-style: none;
+}
+
+.landing-post-container .tickets-ul > li {
+    position: relative;
+    display: block;
+    padding: 0 0 0 76px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.landing-post-container .tickets-ul > li::before {
+    content: "";
+    position: absolute;
+    top: -22px;
+    bottom: -24px;
+    left: 18px;
+    width: 1px;
+    background: #4a3030;
+}
+
+.landing-post-container .tickets-ul > li::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    right: 0;
+    left: 208px;
+    height: 1px;
+    background: repeating-linear-gradient(
+        90deg,
+        #3c2a2a 0 2px,
+        transparent 2px 5px
+    );
+}
+
+.landing-post-container .tickets-ul > li > ul {
+    position: relative;
+    display: grid;
+    gap: 0;
+    margin: 26px 0 0;
+    padding: 0 0 0 28px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    text-transform: none;
+}
+
+.landing-post-container .tickets-ul > li > ul::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 28px;
+    left: 0;
+    width: 1px;
+    background: #4a3030;
+}
+
+.landing-post-container .tickets-ul .types,
+.landing-post-container .tickets-ul .total {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 4px;
+    min-height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #f1f1f1;
+    font-size: 18px;
+    line-height: 1.25;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.landing-post-container .tickets-ul .types::before,
+.landing-post-container .tickets-ul .total::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -28px;
+    width: 20px;
+    height: 1px;
+    background: #4a3030;
+}
+
+.landing-post-container .tickets-ul .types::after,
+.landing-post-container .tickets-ul .total::after {
+    content: none;
+}
+
+.landing-post-container .tickets-ul .total {
+    min-height: 42px;
+    margin-top: 10px;
+    border-top: 1px solid #4a3030;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.landing-post-container .tickets-ul .types span,
+.landing-post-container .tickets-ul .total span {
+    color: #e21836;
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 800;
+}
+
+@media (max-width: 700px) {
+    .landing-post-container .tickets-ul {
+        width: 100%;
+        gap: 34px;
+    }
+
+    .landing-post-container .tickets-ul > li {
+        padding-left: 38px;
+        font-size: 15px;
+    }
+
+    .landing-post-container .tickets-ul > li::before {
+        left: 10px;
+    }
+
+    .landing-post-container .tickets-ul > li::after {
+        left: 132px;
+    }
+
+    .landing-post-container .tickets-ul > li > ul {
+        padding-left: 22px;
+    }
+
+    .landing-post-container .tickets-ul .types,
+    .landing-post-container .tickets-ul .total {
+        min-height: 32px;
+        font-size: 14px;
+    }
+
+    .landing-post-container .tickets-ul .types::before,
+    .landing-post-container .tickets-ul .total::before {
+        left: -22px;
+        width: 16px;
+    }
+
+    .landing-post-container .tickets-ul .types span,
+    .landing-post-container .tickets-ul .total span {
+        font-size: 15px;
+    }
+}
+
+.landing-post-container .tickets-ul {
+    display: grid;
+    gap: 28px;
+    width: min(100%, 620px);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    list-style: none;
+    text-align: left;
+}
+
+.landing-post-container .tickets-ul,
+.landing-post-container .tickets-ul ul {
+    list-style: none;
+}
+
+.landing-post-container .tickets-ul > li {
+    position: relative;
+    display: block;
+    min-height: 0;
+    padding: 0 0 0 42px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.landing-post-container .tickets-ul > li::before {
+    position: absolute;
+    top: -2px;
+    left: 8px;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    color: #cfcfcf;
+    font-size: 13px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0;
+}
+
+.landing-post-container .tickets-ul > li::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    right: 0;
+    left: 136px;
+    height: 1px;
+    background: repeating-linear-gradient(
+        90deg,
+        #333333 0 4px,
+        transparent 4px 8px
+    );
+}
+
+.landing-post-container .tickets-ul > li.catering::before {
+    content: "C";
+}
+
+.landing-post-container .tickets-ul > li.parking::before {
+    content: "P";
+}
+
+.landing-post-container .tickets-ul > li.wristbands::before {
+    content: "W";
+}
+
+.landing-post-container .tickets-ul > li > ul {
+    position: relative;
+    display: grid;
+    gap: 0;
+    margin: 14px 0 0;
+    padding: 0 0 0 22px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    text-transform: none;
+}
+
+.landing-post-container .tickets-ul > li > ul::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 22px;
+    left: 0;
+    width: 1px;
+    background: #424242;
+}
+
+.landing-post-container .tickets-ul .types,
+.landing-post-container .tickets-ul .total {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 4px;
+    min-height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #d8d8d8;
+    font-size: 13px;
+    line-height: 1.25;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.landing-post-container .tickets-ul .types::before,
+.landing-post-container .tickets-ul .total::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -22px;
+    width: 16px;
+    height: 1px;
+    background: #424242;
+}
+
+.landing-post-container .tickets-ul .total {
+    min-height: 32px;
+    margin-top: 4px;
+    border-top: 1px solid #333333;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.landing-post-container .tickets-ul .types span,
+.landing-post-container .tickets-ul .total span {
+    color: #e21836;
+    font-size: 14px;
+    line-height: 1;
+    font-weight: 800;
+}
+
+@media (max-width: 560px) {
+    .landing-post-container .tickets-ul {
+        width: 100%;
+        gap: 24px;
+    }
+
+    .landing-post-container .tickets-ul > li {
+        padding-left: 34px;
+    }
+
+    .landing-post-container .tickets-ul > li::before {
+        left: 2px;
+    }
+
+    .landing-post-container .tickets-ul > li::after {
+        left: 118px;
+    }
+}
+
+.landing-post-container .tickets-ul {
+    display: grid;
     gap: 18px;
     width: min(100%, 560px);
     margin: 0;
@@ -393,5 +730,117 @@
         gap: 6px;
         min-height: 64px;
         text-align: center;
+    }
+}
+/* Final ticket tree cleanup: no decorative bullets or arrow glyphs. */
+.landing-post-container .tickets-ul > li.catering::before,
+.landing-post-container .tickets-ul > li.parking::before,
+.landing-post-container .tickets-ul > li.wristbands::before {
+    content: "";
+}
+
+.landing-post-container .tickets-ul .types::before,
+.landing-post-container .tickets-ul .total::before {
+    border: 0;
+    border-radius: 0;
+    background: #4a3030;
+}
+
+.landing-post-container .tickets-ul .types::after,
+.landing-post-container .tickets-ul .total::after {
+    content: none;
+    display: none;
+}
+
+.landing-post-container .tickets-ul .total {
+    position: relative;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+
+.landing-post-container .tickets-ul .total::after {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: repeating-linear-gradient(
+        90deg,
+        #3c3c3c 0 4px,
+        transparent 4px 8px
+    );
+}
+
+@media (max-width: 560px) {
+    .landing-post-container .tickets-ul .types,
+    .landing-post-container .tickets-ul .total {
+        grid-template-columns: auto 1fr auto auto;
+        column-gap: 6px;
+    }
+}
+.landing-post-container .tickets-ul .types,
+.landing-post-container .tickets-ul .total {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    align-items: center;
+    column-gap: 8px;
+    min-width: 0;
+    min-height: 36px;
+    padding: 0 0 0 28px;
+    font-size: 16px;
+}
+
+.landing-post-container .tickets-ul .types::before,
+.landing-post-container .tickets-ul .total::before {
+    width: 10px;
+    height: 10px;
+    border: 2px solid #555555;
+    border-radius: 999px;
+    background: #181818;
+    box-shadow: inset 0 0 0 2px #181818;
+    grid-column: 1;
+    align-self: center;
+}
+
+.landing-post-container .tickets-ul .types:hover::before,
+.landing-post-container .tickets-ul .total:hover::before {
+    border-color: #e21836;
+}
+
+.landing-post-container .tickets-ul .types .type-label,
+.landing-post-container .tickets-ul .total .type-label {
+    grid-column: 1;
+    justify-self: start;
+    align-self: center;
+    white-space: nowrap;
+    color: #ffffff;
+}
+
+.landing-post-container .tickets-ul .types .type-count,
+.landing-post-container .tickets-ul .total .type-count {
+    grid-column: 3;
+    justify-self: end;
+    align-self: center;
+    white-space: nowrap;
+    color: #e21836;
+    font-weight: 800;
+}
+
+.landing-post-container .tickets-ul .types .type-cap,
+.landing-post-container .tickets-ul .total .type-cap {
+    grid-column: 4;
+    justify-self: end;
+    align-self: center;
+    white-space: nowrap;
+    color: #ffffff;
+}
+
+@media (max-width: 560px) {
+    .landing-post-container .tickets-ul .types,
+    .landing-post-container .tickets-ul .total {
+        grid-template-columns: auto 1fr auto auto;
+        column-gap: 6px;
     }
 }

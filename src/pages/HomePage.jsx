@@ -147,22 +147,22 @@ function HomePage() {
                         <li className='catering'>
                             Catering:
                             <ul>
-                                {passTypes.catering.map((type, i) => (<li key={i} className='types'>{type.abbr}: <CountingNumber value={cateringSumPerTypes[type.abbr]} />{type.cap != null ? ` / ${type.cap}` : null}</li>))}
-                                <li className='total'>Total: <CountingNumber value={sumOfCateringTicketAmount} /></li>
+                                {passTypes.catering.map((type, i) => (<li key={i} className='types'><span className='type-label'>{type.abbr}:</span><span className='type-count'><CountingNumber value={cateringSumPerTypes[type.abbr]} /></span>{type.cap != null && <span className='type-cap'> / {type.cap}</span>}</li>))}
+                                <li className='total'><span className='type-label'>Total:</span><span className='type-count'><CountingNumber value={sumOfCateringTicketAmount} /></span></li>
                             </ul>
                         </li>
                         <li className='parking'>
                             Parking:
                             <ul>
-                                {passTypes.parking.map((type, i) => (<li key={i} className='types'>{type.abbr}: <CountingNumber value={parkingSumPerTypes[type.abbr]} />{type.cap != null ? ` / ${type.cap}` : null}</li>))}
-                                <li className='total'>Total: <CountingNumber value={sumOfParkingTicketAmount} /></li>
+                                {passTypes.parking.map((type, i) => (<li key={i} className='types'><span className='type-label'>{type.abbr}:</span><span className='type-count'><CountingNumber value={parkingSumPerTypes[type.abbr]} /></span>{type.cap != null && <span className='type-cap'> / {type.cap}</span>}</li>))}
+                                <li className='total'><span className='type-label'>Total:</span><span className='type-count'><CountingNumber value={sumOfParkingTicketAmount} /></span></li>
                             </ul>
                         </li>
                         <li className='wristbands'>
                             Wristbands:
                             <ul>
-                                {passTypes.wristbands.map((type, i) => (<li key={i} className='types'>{type.abbr}: <CountingNumber value={wristbandSumPerTypes[type.abbr]} />{type.cap != null ? ` / ${type.cap}` : null}</li>))}
-                                <li className='total'>Total: <CountingNumber value={sumOfWristbandsAmount} /></li>
+                                {passTypes.wristbands.map((type, i) => (<li key={i} className='types'><span className='type-label'>{type.abbr}:</span><span className='type-count'><CountingNumber value={wristbandSumPerTypes[type.abbr]} /></span>{type.cap != null && <span className='type-cap'> / {type.cap}</span>}</li>))}
+                                <li className='total'><span className='type-label'>Total:</span><span className='type-count'><CountingNumber value={sumOfWristbandsAmount} /></span></li>
                             </ul>
                         </li>
                     </ul>
