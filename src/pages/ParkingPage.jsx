@@ -35,7 +35,7 @@ function ParkingPage() {
                 if (response.ok) {
                     const data = await response.json()
                     if (data) {
-                        console.log("data: ", data)
+                        console.log("Successfully fetched date ranges")
                         setdeliveryPassDateRanges(convertTypesIntoArrayOfObj(data))
                     } else {
                         setdeliveryPassDateRanges([])

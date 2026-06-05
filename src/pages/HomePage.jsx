@@ -28,6 +28,8 @@ function HomePage() {
     const [sumOfParkingTicketAmount, setSumOfParkingTicketAmount] = useState(0);
     const [sumOfWristbandsAmount, setSumOfWristbandsAmount] = useState(0);
 
+    const todaysDate = Temporal.Now.plainDateISO("Europe/Budapest");
+
     const initializeTypeSums = (typesArray) => {
         return typesArray?.reduce((acc, type) => {
             if (type?.abbr) {
@@ -44,8 +46,8 @@ function HomePage() {
                 // const eventName = encodeURIComponent(selectedEvent.eventName)
 
                 const [parkingRes, cateringRes, wristbandRes] = await Promise.all([
-                    fetch(`${BASE_URL}parkingPassTypes.json?auth=${userToken}`),
-                    fetch(`${BASE_URL}cateringPassTypes.json?auth=${userToken}`),
+                    fetch(`${BASE_URL}parkingPassTypes/${selectedEvent?.id}.json?auth=${userToken}`),
+                    fetch(`${BASE_URL}cateringPassTypes/${selectedEvent?.id}.json?auth=${userToken}`),
                     fetch(`${BASE_URL}wristbandTypes/${selectedEvent?.id}.json?auth=${userToken}`)
                 ])
 
@@ -96,12 +98,17 @@ function HomePage() {
             const wristbandSums = initializeTypeSums(passTypes.wristbands);
             const cateringSums = initializeTypeSums(passTypes.catering)
 
+            console.log(todaysDate.toString())
+
             const cateringArray = Object.values(selectedEvent.catering || {});
             for (const record of cateringArray) {
-                if (record.amount) {
-                    cateringTotal += record.amount;
-                    if (record.selectedType && cateringSums.hasOwnProperty(record.selectedType)) {
-                        cateringSums[record.selectedType] += record.amount;
+                const recordDateObj = Temporal.PlainDate.from(record.date);
+                if (Temporal.PlainDate.compare(todaysDate, recordDateObj) === 0) {
+                    if (record.amount) {
+                        cateringTotal += record.amount;
+                        if (record.selectedType && cateringSums.hasOwnProperty(record.selectedType)) {
+                            cateringSums[record.selectedType] += record.amount;
+                        }
                     }
                 }
             }
@@ -145,7 +152,7 @@ function HomePage() {
                     <h3 className='tickets'>Tickets:</h3>
                     <ul className='tickets-ul'>
                         <li className='catering'>
-                            Catering:
+                            Catering <br />{todaysDate.toString()}:
                             <ul>
                                 {passTypes.catering.map((type, i) => (<li key={i} className='types'><span className='type-label'>{type.abbr}:</span><span className='type-count'><CountingNumber value={cateringSumPerTypes[type.abbr]} /></span>{type.cap != null && <span className='type-cap'> / {type.cap}</span>}</li>))}
                                 <li className='total'><span className='type-label'>Total:</span><span className='type-count'><CountingNumber value={sumOfCateringTicketAmount} /></span></li>

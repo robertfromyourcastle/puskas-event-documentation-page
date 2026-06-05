@@ -39,14 +39,11 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
         async function getTypes() {
             try {
                 const userToken = await user.getIdToken()
-                if (getTypesEndpoint === "wristbandTypes") {
-                    const eventName = encodeURIComponent(selectedEvent.id)
-                    const response = await fetch(`${BASE_URL}${getTypesEndpoint}/${eventName}.json?auth=${userToken}`)
-                    responseHandling(response)
-                } else {
-                    const response = await fetch(`${BASE_URL}${getTypesEndpoint}.json?auth=${userToken}`)
-                    responseHandling(response)
-                }
+                const eventId = encodeURIComponent(selectedEvent.id)
+                const response = await fetch(`${BASE_URL}${getTypesEndpoint}/${eventId}.json?auth=${userToken}`)
+
+                responseHandling(response)
+
 
             } catch (error) {
                 console.error(error.message)
@@ -178,6 +175,7 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
                                     onChange={(e) => setSelectedType(e.target.value)}
                                 />
                                 {type.name}
+                                {type.color && <span className="colored-circle" style={{ "--pass-color": type.color }}></span>}
                             </label>
                         ))
 

@@ -1,17 +1,32 @@
 {
     "type1": {
-        "abbr": "P0A",
-        "name": "Házban nyugati - Gate XIV. P0A",
+        "abbr": "P0A - SHOW1",
+        "name": "Házban nyugati - Gate XIV. P0A - SHOWDAY1",
         "cap": 70
     },
     "type2": {
-        "abbr": "P2B",
-        "name": "Istvánmezei Sportpálya (kutyafej) - Gate XV. P2B",
+        "abbr": "P2B - SHOW1",
+        "name": "Istvánmezei Sportpálya (kutyafej) - Gate XV. P2B - SHOWDAY1",
         "cap": 80
     },
     "type3": {
-        "abbr": "P2A",
-        "name": "Istvánmezei Kisstadion előtt - Gate XV. P2A",
+        "abbr": "P2A - SHOW1",
+        "name": "Istvánmezei Kisstadion előtt - Gate XV. P2A - SHOWDAY1",
+        "cap": 60
+    },
+    "type4": {
+        "abbr": "P0A - SHOW2",
+        "name": "Házban nyugati - Gate XIV. P0A - SHOWDAY2",
+        "cap": 70
+    },
+    "type5": {
+        "abbr": "P2B - SHOW2",
+        "name": "Istvánmezei Sportpálya (kutyafej) - Gate XV. P2B - SHOWDAY2",
+        "cap": 80
+    },
+    "type6": {
+        "abbr": "P2A - SHOW2",
+        "name": "Istvánmezei Kisstadion előtt - Gate XV. P2A - SHOWDAY2",
         "cap": 60
     }
 }

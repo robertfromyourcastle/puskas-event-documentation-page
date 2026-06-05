@@ -206,3 +206,39 @@
         padding: 24px 20px;
     }
 }
+.colored-circle {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+    border-radius: 999px;
+    background: var(--pass-color);
+    flex: 0 0 auto;
+    vertical-align: middle;
+}
+
+.radio-input label {
+    grid-column: 2;
+    grid-row: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.radio-input .colored-circle {
+    grid-column: 2;
+    grid-row: 1;
+    margin-right: 0;
+}
+
+.radio-input:has(.colored-circle) {
+    grid-template-columns: 20px 10px minmax(0, 1fr);
+}
+
+.radio-input:has(.colored-circle) label {
+    grid-column: 3;
+}
