@@ -12,6 +12,7 @@ function ParkingPage() {
     const { user } = useAuth()
     const { selectedEvent, setSelectedEvent, events, setEvents, handleDataChange } = useOutletContext()
     const [deliveryPassDateRanges, setdeliveryPassDateRanges] = useState([])
+    const [isEnabled, setIsEnabled] = useState(true);
 
     //input states
     const [amount, setAmount] = useState("1");
@@ -19,6 +20,7 @@ function ParkingPage() {
 
     //error states
     const [dateRangeErrorMsg, setDateRangeErrorMsg] = useState("");
+    const [generateErrMsg, setGenerateErrMsg] = useState("");
 
     useEffect(() => {
         if (dateRangeSelected === "") {
@@ -52,30 +54,58 @@ function ParkingPage() {
         getDateRanges()
     }, [selectedEvent])
 
+    async function getLatestNumber() {
+        try {
+            const userToken = await user.getIdToken();
+            const response = await fetch(`${BASE_URL}events/${selectedEvent.id}/parking/latestTemporaryPassNumber.json?auth=${userToken}`);
+            if (response.ok) {
+                const data = await response.json();
+                console.log("Latest pass number fetched: ", data);
+                return data;
+            } else {
+                console.log("Couldn't fetch latest pass number");
+            }
+        } catch (error) {
+            console.error(error.message);
+        }
+    }
+
 
     async function handlePassGen() {
-        const latestNumber = selectedEvent?.parking.latestTemporaryPassNumber
 
-        const pages = Array.from({ length: Number(amount) }, (item, i) => (
-            <DeliveryPassTemplate key={latestNumber + (i + 1)} passNumber={latestNumber + (i + 1)} dateRange={dateRangeSelected} eventName={selectedEvent.eventName} />
-        ))
+        setIsEnabled(false);
 
-        const numberToUpdateLatestNumber = latestNumber + pages.length
+        const latestNumber = await getLatestNumber();
 
-        const blob = await pdf(
-            <Document>
-                {pages.map(page => page)}
-            </Document>
-        ).toBlob()
+        if (latestNumber >= 0 && typeof latestNumber === "number") {
 
-        const url = URL.createObjectURL(blob)
-        const link = document.createElement("a")
-        link.href = url
-        link.download = `delivery-passes-${numberToUpdateLatestNumber}.pdf`
-        link.click()
-        URL.revokeObjectURL(url)
+            const pages = Array.from({ length: Number(amount) }, (item, i) => (
+                <DeliveryPassTemplate key={latestNumber + (i + 1)} passNumber={latestNumber + (i + 1)} dateRange={dateRangeSelected} eventName={selectedEvent.eventName} />
+            ))
 
-        updateData(numberToUpdateLatestNumber)
+            const numberToUpdateLatestNumber = latestNumber + pages.length
+
+            const blob = await pdf(
+                <Document>
+                    {pages.map(page => page)}
+                </Document>
+            ).toBlob()
+
+            const url = URL.createObjectURL(blob)
+            const link = document.createElement("a")
+            link.href = url
+            link.download = `delivery-passes-${numberToUpdateLatestNumber}.pdf`
+            link.click()
+            URL.revokeObjectURL(url)
+
+            await updateData(numberToUpdateLatestNumber)
+
+            setIsEnabled(true);
+
+        } else {
+            setGenerateErrMsg("Something wrong happened, couldn't generate pdf");
+            setIsEnabled(true);
+        }
 
     }
 
@@ -117,11 +147,12 @@ function ParkingPage() {
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                 />
-                {dateRangeSelected && amount !== "0" ? (
+                {dateRangeSelected && amount !== "0" && isEnabled ? (
                     <button type="button" className="generate-pass-btn" onClick={handlePassGen}>Generate PDF</button>
                 ) : (
                     <button type="button" className="generate-pass-btn" onClick={handlePassGen} disabled>Generate PDF</button>
                 )}
+                {generateErrMsg && <div className="error-message">{generateErrMsg}</div>}
             </section>
         </>
     )
