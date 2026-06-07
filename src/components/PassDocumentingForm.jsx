@@ -9,7 +9,7 @@ import Loading from "./Loading";
 function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
     //context needed
     const { user } = useAuth()
-    const { selectedEvent } = useOutletContext()
+    const { selectedEvent, handleDataChange } = useOutletContext()
     const [passTypes, setPassTypes] = useState([])
 
     //input states
@@ -82,6 +82,7 @@ function PassDocumentingForm({ getTypesEndpoint, postEndpoint }) {
                         fontStyle: "normal"
                     }
                 })
+                handleDataChange();
             } else {
                 setPostErrMsg("Something went wrong, could not document")
                 throw new Error("Could not save the record")
